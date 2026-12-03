@@ -13,10 +13,9 @@ it("checks the complete export and cleans CMS and draft artifacts only in clean 
   }
   function check(...args: string[]) {
     return spawnSync(process.execPath, [
-      path.resolve("node_modules/tsx/dist/cli.mjs"),
-      "--tsconfig", path.resolve("tsconfig.json"),
+      "--import", path.resolve("node_modules/tsx/dist/loader.mjs"),
       path.resolve("scripts/content-export.mjs"), ...args,
-    ], { cwd: fixture, encoding: "utf8" });
+    ], { cwd: fixture, encoding: "utf8", env: { ...process.env, TSX_TSCONFIG_PATH: path.resolve("tsconfig.json") } });
   }
   function expectRejection(message: string) {
     const result = check();
@@ -34,6 +33,25 @@ it("checks the complete export and cleans CMS and draft artifacts only in clean 
     for (const file of ["sitemap.xml", "robots.txt", "opengraph-image.png"]) write(`out/${file}`);
     expectRejection("Missing exported metadata file: /feed.xml");
     write("out/feed.xml");
+    // An HTTP 200 page is insufficient: the linked ID must be in the
+    // rendered document. Both clean and read-only export checks use this gate.
+    write("out/index.html", '<a href="#missing-local">Section</a>');
+    expectRejection('Missing fragment target "missing-local" on /');
+    write("out/index.html", '<a href="/blog/?q=x#missing-remote">Section</a>');
+    expectRejection('Missing fragment target "missing-remote" on /blog/');
+    write("out/blog/index.html", '<h2 id="章节">Section</h2><a name="legacy"></a>');
+    write("out/index.html", [
+      '<h2 id="local">Section</h2><a href="#local">Local</a>',
+      '<a href="/blog/?q=x#%E7%AB%A0%E8%8A%82">Encoded</a>',
+      '<a href="/blog/index.html#legacy">Legacy</a>',
+      '<a href="#TOP">Top</a><a href="#:~:text=Hello">Text</a>',
+      '<a href="#local:~:text=Hello">Anchor with text hint</a>',
+      '<a href="https://example.org/#ignored">External</a>',
+      '<a href="/manual.pdf#page=2">PDF</a>',
+    ].join(""));
+    const anchors = check();
+    expect(anchors.status, anchors.stderr).toBe(0);
+    write("out/index.html", '<img srcset="/posts/wip/shared%20file.webp 640w"><a href="/projects/wip/figure.svg?v=1">Figure</a>');
     for (const file of ["posts/wip/private.svg", "posts/wip/shared file.webp", "projects/wip/figure.svg"]) {
       write("out/" + file);
     }

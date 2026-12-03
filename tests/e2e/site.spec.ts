@@ -112,14 +112,13 @@ test.describe("academic site pages", () => {
     await expect(page.getByRole("img", { name: "Neural-Symbolic Physics" })).toBeVisible();
     await expect(page.getByText("Deep Learning", { exact: true })).toBeVisible();
 
-    const codeLink = page.getByRole("link", { name: "Code", exact: true });
-    await expect(codeLink).toHaveAttribute("href", "https://github.com/spirlness");
-    await expect(codeLink).toHaveAttribute("target", "_blank");
-    await expect(codeLink).toHaveAttribute("rel", /noopener/);
-
-    await page.getByRole("link", { name: "Paper", exact: true }).click();
-    await expectPath(page, "/publications/");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Publications");
+    await expect(page.getByRole("link", { name: "Code", exact: true })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Paper", exact: true })).toHaveCount(0);
+    await page.getByRole("link", { name: "All Projects" }).click();
+    await expectPath(page, "/projects/");
+    await page.getByRole("link", { name: /Algorithmic Resilience Benchmark/ }).click();
+    await expectPath(page, "/projects/algorithmic-resilience-benchmark/");
+    await expect(page.getByRole("link", { name: "Code", exact: true })).toHaveCount(0);
   });
 
   test("uses the BibTeX dialog and clipboard interaction", async ({ page }) => {

@@ -50,4 +50,12 @@ describe("ProjectDetailView accessibility", () => {
     expect(calendar).toBeDefined();
     expect(calendar).toContain('aria-hidden="true"');
   });
+  it("shows a configured project link but no action area without links", () => {
+    expect(render()).toContain('href="https://example.com/project"');
+    const html = renderToStaticMarkup(
+      createElement(ProjectDetailView, { project: { ...project, links: undefined }, content: null })
+    );
+    expect(html).not.toContain("<footer");
+    expect(html).toContain("All Projects");
+  });
 });
