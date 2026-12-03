@@ -114,15 +114,17 @@ export function ProjectDetailView({
           )}
         </div>
 
-        <footer className="max-w-3xl mx-auto px-6 lg:px-8 mt-16 pt-12 border-t border-gray-100">
-          <div className="flex flex-wrap gap-4">
-            {actionLinks.map(({ href, label, icon }) => (
-              <ActionLink key={href} href={href} icon={icon}>
-                {label}
-              </ActionLink>
-            ))}
-          </div>
-        </footer>
+        {actionLinks.length > 0 && (
+          <footer className="max-w-3xl mx-auto px-6 lg:px-8 mt-16 pt-12 border-t border-gray-100">
+            <div className="flex flex-wrap gap-4">
+              {actionLinks.map(({ href, label, icon }) => (
+                <ActionLink key={href} href={href} icon={icon}>
+                  {label}
+                </ActionLink>
+              ))}
+            </div>
+          </footer>
+        )}
       </article>
     </main>
   );

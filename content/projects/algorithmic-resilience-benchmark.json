@@ -5,8 +5,5 @@
   "date": "2024-03",
   "thumbnail": "/projects/project-2.svg",
   "mediaType": "image",
-  "links": {
-    "code": "https://github.com/spirlness"
-  },
   "tags": ["Benchmark", "Robustness", "PINNs"]
 }

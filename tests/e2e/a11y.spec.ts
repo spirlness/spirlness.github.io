@@ -58,15 +58,15 @@ test("project cards show a visible ring through real Tab navigation", { tag: "@m
   await expect(page).toHaveURL(new URL(destination!, page.url()).href);
 });
 
-test("project action links show a keyboard focus ring", async ({ page }) => {
+test("the project back link shows a keyboard focus ring", async ({ page }) => {
   await page.goto("/projects/neural-symbolic-physics/");
-  const codeLink = page.getByRole("link", { name: "Code", exact: true });
+  const backLink = page.getByRole("link", { name: "All Projects", exact: true });
   for (let tabs = 0; tabs < 20; tabs++) {
     await page.keyboard.press("Tab");
-    if (await codeLink.evaluate((link) => link === document.activeElement)) break;
+    if (await backLink.evaluate((link) => link === document.activeElement)) break;
   }
-  await expect(codeLink).toBeFocused();
-  await expect(codeLink).not.toHaveCSS("box-shadow", "none");
+  await expect(backLink).toBeFocused();
+  await expect(backLink).not.toHaveCSS("box-shadow", "none");
 });
 
 test.describe("skip link (S3)", () => {

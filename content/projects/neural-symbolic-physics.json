@@ -5,9 +5,5 @@
   "date": "2024-06",
   "thumbnail": "/projects/project-1.svg",
   "mediaType": "image",
-  "links": {
-    "code": "https://github.com/spirlness",
-    "paper": "/publications/"
-  },
   "tags": ["Deep Learning", "Physics", "Symbolic AI"]
 }
