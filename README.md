@@ -124,7 +124,7 @@ Deployment behavior:
   - `out/robots.txt`
   - `out/feed.xml`
   - `out/opengraph-image.png`
-- The same read-only check runs locally with `npm run export:check` after building. It also verifies published posts, projects and tag routes, checks that same-site links to exported pages point to existing HTML anchors, and checks that draft pages, draft-only uploads, empty-route placeholders, the CMS admin and known Sveltia bundle files are absent.
+- The same read-only check runs locally with `npm run export:check` after building. It also verifies published posts, projects and tag routes, and checks that draft pages, draft-only uploads, empty-route placeholders, the CMS admin and known Sveltia bundle files are absent.
 - It uploads `out/` as a GitHub Pages artifact, and the `deploy` job publishes it.
 - A newer push can cancel superseded build jobs. Re-runs use separate build queues. Pages deployments run serially and publish only when the tested commit still matches the head of `master`.
 

@@ -6,14 +6,6 @@ vi.mock("next-mdx-remote/rsc", async importOriginal => {
   return { ...original, compileMDX: vi.fn(original.compileMDX) };
 });
 
-vi.mock("../bibtex", async importOriginal => ({
-  ...(await importOriginal<typeof import("../bibtex")>()),
-  getAllPublications: () => [
-    { id: "li2024deep", type: "article", title: "Deep Learning for Physics Simulation", authors: "Li, Fuying", year: "2024" },
-    { id: "li2023neural", type: "inproceedings", title: "Neural-Symbolic Physics", authors: "Li, Fuying", year: "2023" },
-  ],
-}));
-
 afterEach(() => {
   vi.unstubAllEnvs();
   vi.mocked(compileMDX).mockClear();

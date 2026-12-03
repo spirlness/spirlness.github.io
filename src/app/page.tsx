@@ -12,6 +12,7 @@ import { getAllProjects, projectHref } from "@/lib/projects";
 import { ProjectMedia } from "@/components/projects/ProjectMedia";
 import { getAllPublications } from "@/lib/bibtex";
 import { getAllPostFrontmatter, postHref } from "@/lib/posts";
+import { ResearchMap } from "@/components/home/ResearchMap";
 
 function UpdateTimelineIcon({ icon }: { icon: UpdateIcon }) {
   const Icon = updateIconComponents[icon];
@@ -57,7 +58,7 @@ export default function Home() {
         }}
       />
       <main id="main-content" tabIndex={-1}>
-        <section className="max-w-3xl py-14 sm:py-20 lg:py-24">
+        <section className="grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.03fr_0.97fr] lg:gap-16 lg:py-24">
           <div>
             <p className="mb-7 font-sans text-base text-accent">
               {siteProfile.name} <span className="mx-2 text-stone-300" aria-hidden="true">/</span> {siteProfile.authorRole}
@@ -70,7 +71,7 @@ export default function Home() {
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3 font-sans">
               <SmartLink href="/projects/" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#153635] px-6 text-sm font-medium text-white transition-colors hover:bg-[#214b48] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4">
-                View projects <ArrowRight className="size-4" aria-hidden="true" />
+                Explore my research <ArrowRight className="size-4" aria-hidden="true" />
               </SmartLink>
               <SmartLink href="/publications/" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-stone-300 px-6 text-sm font-medium text-stone-800 transition-colors hover:border-stone-500 hover:bg-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4">
                 <BookOpen className="size-4" aria-hidden="true" /> Read publications
@@ -85,6 +86,7 @@ export default function Home() {
               ))}
             </div>
           </div>
+          <ResearchMap />
         </section>
 
         <div className="grid gap-3 border-y border-stone-200 py-5 sm:grid-cols-[auto_1fr_auto] sm:items-center sm:gap-5">
@@ -92,11 +94,9 @@ export default function Home() {
           <p className="max-w-3xl text-base leading-relaxed text-stone-700">
             {siteProfile.currentWork}
           </p>
-          {projects.length > 0 && (
-            <a href="#featured-research" aria-label="Explore featured research" className="hidden size-9 items-center justify-center rounded-full border border-stone-200 text-stone-500 transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:inline-flex">
-              <ArrowDown className="size-4" aria-hidden="true" />
-            </a>
-          )}
+          <a href="#featured-research" aria-label="Explore featured research" className="hidden size-9 items-center justify-center rounded-full border border-stone-200 text-stone-500 transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:inline-flex">
+            <ArrowDown className="size-4" aria-hidden="true" />
+          </a>
         </div>
 
         {projects.length > 0 && (
@@ -125,9 +125,8 @@ export default function Home() {
           </section>
         )}
 
-        {publications.length > 0 && (
-          <section className="border-t border-stone-200 py-16 sm:py-20">
-            <SectionHeading title="Selected publications" href="/publications/" />
+        <section className="border-t border-stone-200 py-16 sm:py-20">
+          <SectionHeading title="Selected publications" href="/publications/" />
           <div>
             {publications.map((publication) => (
               <article key={publication.id} className="grid gap-3 border-b border-stone-100 py-6 last:border-0 sm:grid-cols-[4.5rem_1fr] sm:gap-5">
@@ -145,25 +144,21 @@ export default function Home() {
               </article>
             ))}
           </div>
-          </section>
-        )}
+        </section>
 
-        {siteProfile.focusAreas.length > 0 && (
-          <section className="border-t border-stone-200 py-16 sm:py-20">
-            <SectionHeading title="Research interests" />
-            <div className="grid gap-x-10 gap-y-10 md:grid-cols-3">
-              {siteProfile.focusAreas.map((area) => (
-                <div key={area.title}>
-                  <h3 className="font-display text-2xl leading-tight text-stone-900">{area.title}</h3>
-                  <p className="mt-3 text-[0.9375rem] leading-relaxed text-stone-600">{area.description}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
+        <section className="border-t border-stone-200 py-16 sm:py-20">
+          <SectionHeading title="Research interests" />
+          <div className="grid gap-x-10 gap-y-10 md:grid-cols-3">
+            {siteProfile.focusAreas.map((area) => (
+              <div key={area.title}>
+                <h3 className="font-display text-2xl leading-tight text-stone-900">{area.title}</h3>
+                <p className="mt-3 text-[0.9375rem] leading-relaxed text-stone-600">{area.description}</p>
+              </div>
+            ))}
+          </div>
+        </section>
 
-        {(posts.length > 0 || updates.length > 0) && (
-          <div className={`grid gap-16 border-t border-stone-200 py-16 sm:py-20 lg:gap-20 ${posts.length > 0 && updates.length > 0 ? "lg:grid-cols-[1.15fr_0.85fr]" : ""}`}>
+        <div className="grid gap-16 border-t border-stone-200 py-16 sm:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
           {posts.length > 0 && (
             <section>
               <SectionHeading title="Recent writing" href="/blog/" />
@@ -184,7 +179,6 @@ export default function Home() {
             </section>
           )}
 
-          {updates.length > 0 && (
           <section>
             <SectionHeading title="Latest updates" />
             <ol>
@@ -207,13 +201,11 @@ export default function Home() {
               ))}
             </ol>
           </section>
-          )}
-          </div>
-        )}
+        </div>
 
         <section className="relative overflow-hidden rounded-2xl bg-[#153635] px-6 py-10 text-white sm:px-10 sm:py-12">
           <div className="max-w-2xl">
-            <h2 className="font-display text-3xl leading-tight sm:text-4xl">Find me online.</h2>
+            <h2 className="font-display text-3xl leading-tight sm:text-4xl">Let&apos;s explore a problem together.</h2>
             <p className="mt-4 leading-relaxed text-white/75">{siteProfile.contactIntro}</p>
             <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 font-sans text-sm font-medium">
               {siteProfile.links.map((link) => (

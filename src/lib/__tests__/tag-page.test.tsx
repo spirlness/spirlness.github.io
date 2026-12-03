@@ -1,21 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import TagPage from "@/app/blog/tag/[tag]/page";
-
-const { post } = vi.hoisted(() => ({
-  post: {
-    slug: "physics-post",
-    title: "Physics Post",
-    date: "2024-01-01",
-    excerpt: "A physics post",
-    tags: ["physics"],
-  },
-}));
-
-vi.mock("@/lib/posts", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/lib/posts")>()),
-  getPostsByTag: () => [post],
-}));
 
 describe("TagPage navigation and accessibility", () => {
   it("renders 'All Posts' back-link and post card affordances", async () => {

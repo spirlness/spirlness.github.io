@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
 
 test("external links retain their names and announce the new tab as a description", async ({ page }) => {
-  await page.goto("/");
-  const githubLink = page.getByRole("link", { name: "GitHub", exact: true }).first();
-  await expect(githubLink).toBeVisible();
-  await expect(githubLink).toHaveAccessibleName("GitHub");
-  await expect(githubLink).toHaveAccessibleDescription("Opens in a new tab.");
-  await expect(githubLink).toHaveAttribute("target", "_blank");
+  await page.goto("/projects/neural-symbolic-physics/");
+  const codeLink = page.getByRole("link", { name: "Code", exact: true });
+  await expect(codeLink).toBeVisible();
+  await expect(codeLink).toHaveAccessibleName("Code");
+  await expect(codeLink).toHaveAccessibleDescription("Opens in a new tab.");
+  await expect(codeLink).toHaveAttribute("target", "_blank");
 });
 
 test.describe("metadata bytes (S3 regression)", () => {
@@ -18,17 +18,17 @@ test.describe("metadata bytes (S3 regression)", () => {
     expect(r.headers()["content-type"]).toContain("xml");
     const xml = await r.text();
     expect(xml).toContain('<rss version="2.0"');
-    expect(xml).toContain("<lastBuildDate>");
+    expect(xml).toContain("<pubDate>");
   });
 
-  test("sitemap lists trailing-slash pages", async ({
+  test("sitemap lists trailing-slash pages and tag routes", async ({
     request,
   }) => {
     const r = await request.get("/sitemap.xml");
     expect(r.status()).toBe(200);
     const xml = await r.text();
     expect(xml).toContain("https://spirlness.github.io/blog/");
-    expect(xml).toContain("https://spirlness.github.io/projects/");
+    expect(xml).toContain("/blog/tag/physics/");
   });
 
   test("robots allows and points at sitemap", async ({ request }) => {

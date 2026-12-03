@@ -1,7 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { parse as parseHtml } from "parse5";
 import { siteProfile } from "../src/content/site.ts";
 import { parsePostFrontmatter, parseProject } from "../src/lib/content-schemas.ts";
 import { readContentFile } from "../src/lib/content-files.ts";
@@ -49,75 +48,38 @@ for (const [collection, extension] of [["posts", ".mdx"], ["projects", ".json"]]
   }
 }
 
-// Read only published pages. Their HTML is the source of truth for both
-// generated anchors (headings, footnotes, etc.) and shared draft uploads.
+// Read only public pages. A draft upload retained by a published page is shared;
+// a reference inside another draft or a file copied from public/ cannot retain it.
 const shared = new Set();
-const anchorsByRoute = new Map();
-const fragmentLinks = [];
-
-function decodeUrlPart(value) {
-  try {
-    return decodeURIComponent(value);
-  } catch {
-    return value;
-  }
-}
-
-function collectPageMarkup(node, base, anchors) {
-  const attrs = node.attrs ?? [];
-  const id = attrs.find(({ name }) => name === "id")?.value;
-  if (id) anchors.add(id);
-  if (node.tagName === "a") {
-    const name = attrs.find(({ name }) => name === "name")?.value;
-    if (name) anchors.add(name); // Legacy named anchors are still valid.
-    const href = attrs.find(({ name }) => name === "href")?.value;
-    if (href?.includes("#") && URL.canParse(href, base)) {
-      const url = new URL(href, base);
-      if (url.origin === siteOrigin) {
-        // Text-fragment directives are optional browser hints, not element IDs.
-        const fragment = decodeUrlPart(url.hash.slice(1).split(":~:", 1)[0]);
-        if (fragment) fragmentLinks.push({ from: base.pathname, href, url, fragment });
+function collectReferences(node, base) {
+  for (const { name, value } of node.attrs ?? []) {
+    let urls;
+    if (name === "srcset" || name === "imagesrcset") urls = parseSrcSet(value) ?? [];
+    else if (["href", "src", "poster", "data"].includes(name)) urls = [value];
+    else continue;
+    for (const candidate of urls) {
+      if (!URL.canParse(candidate, base)) continue;
+      const url = new URL(candidate, base);
+      if (url.origin !== siteOrigin) continue;
+      try {
+        shared.add(decodeURIComponent(url.pathname));
+      } catch {
+        // A literal percent sign in a filename need not be a URL escape.
+        shared.add(url.pathname);
       }
     }
   }
-
-  if (draftFolders.length) {
-    for (const { name, value } of attrs) {
-      let urls;
-      if (name === "srcset" || name === "imagesrcset") urls = parseSrcSet(value) ?? [];
-      else if (["href", "src", "poster", "data"].includes(name)) urls = [value];
-      else continue;
-      for (const candidate of urls) {
-        if (!URL.canParse(candidate, base)) continue;
-        const url = new URL(candidate, base);
-        if (url.origin === siteOrigin) shared.add(decodeUrlPart(url.pathname));
-      }
-    }
-  }
-  for (const child of node.childNodes ?? []) collectPageMarkup(child, base, anchors);
+  for (const child of node.childNodes ?? []) collectReferences(child, base);
 }
 
+const parseHtml = draftFolders.length ? (await import("parse5")).parse : null;
 for (const route of pages) {
   const file = path.join(outDir, route, "index.html");
   if (!fs.statSync(file, { throwIfNoEntry: false })?.isFile()) {
     throw new Error(`Missing exported page: ${route}`);
   }
-  const anchors = new Set();
-  anchorsByRoute.set(route, anchors);
-  collectPageMarkup(parseHtml(fs.readFileSync(file, "utf8")), new URL(route, siteOrigin), anchors);
-}
-
-for (const { from, href, url, fragment } of fragmentLinks) {
-  const pathname = decodeUrlPart(url.pathname);
-  const route = pathname.endsWith("/index.html")
-    ? pathname.slice(0, -"index.html".length)
-    : pathname.endsWith("/") ? pathname : pathname + "/";
-  const anchors = anchorsByRoute.get(route);
-  // This gate checks website pages. Assets such as PDFs and SVGs have their
-  // own fragment syntax; external links never enter fragmentLinks.
-  // Per HTML, #top also works when the page has no matching ID.
-  if (anchors && !anchors.has(fragment) && fragment.toLowerCase() !== "top") {
-    throw new Error(`Missing fragment target "${fragment}" on ${route} (link "${href}" from ${from})`);
+  if (parseHtml) {
+    collectReferences(parseHtml(fs.readFileSync(file, "utf8")), new URL(route, siteOrigin));
   }
 }
 

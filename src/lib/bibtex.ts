@@ -104,10 +104,6 @@ export function getAllPublications(): Publication[] {
   const cacheEnabled = process.env.NODE_ENV === 'production';
   if (cacheEnabled && publicationsCache) return structuredClone(publicationsCache);
   const bibPath = path.join(process.cwd(), 'content', 'references.bib');
-  if (!fs.existsSync(bibPath)) {
-    if (cacheEnabled) publicationsCache = [];
-    return [];
-  }
   const bibContent = fs.readFileSync(bibPath, 'utf-8');
   const publications = parsePublications(bibContent);
   if (cacheEnabled) publicationsCache = publications;
