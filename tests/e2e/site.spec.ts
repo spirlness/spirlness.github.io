@@ -41,14 +41,14 @@ test.describe("academic site pages", () => {
     await expect(page).toHaveTitle(/Li Fuying/);
     await expect(
       page.getByRole("heading", { level: 1 })
-    ).toContainText("Physics, Intelligence");
+    ).toContainText("Li Fuying");
     await expectNoHorizontalOverflow(page);
 
     const sections = [
       ["PROJECTS", "/projects/", "Projects"],
       ["PUBLICATIONS", "/publications/", "Publications"],
       ["BLOG", "/blog/", "Blog"],
-      ["HOME", "/", "Physics, Intelligence"],
+      ["HOME", "/", "Li Fuying"],
     ] as const;
 
     for (const [label, pathname, heading] of sections) {
@@ -86,7 +86,7 @@ test.describe("academic site pages", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Page not found");
     await page.getByRole("link", { name: /Back to Li Fuying/ }).click();
     await expectPath(page, "/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Physics, Intelligence");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Li Fuying");
   });
 
   test("mobile navigation opens, closes with Escape, and follows links", { tag: "@mobile-only" }, async ({ page }) => {
