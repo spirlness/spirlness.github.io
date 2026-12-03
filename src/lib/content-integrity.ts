@@ -207,10 +207,12 @@ export async function checkContentIntegrity(): Promise<{
     await getProjectDetailById(project.id);
   }
 
-  const projectIds = new Set(projects.map((project) => project.id));
-  for (const file of fs.readdirSync(projectDirectory)) {
-    if (file.endsWith(".mdx") && !projectIds.has(file.replace(/\.mdx$/, ""))) {
-      throw new Error(`Orphan project MDX has no matching JSON file: ${file}`);
+  if (fs.existsSync(projectDirectory)) {
+    const projectIds = new Set(projects.map((project) => project.id));
+    for (const file of fs.readdirSync(projectDirectory)) {
+      if (file.endsWith(".mdx") && !projectIds.has(file.replace(/\.mdx$/, ""))) {
+        throw new Error(`Orphan project MDX has no matching JSON file: ${file}`);
+      }
     }
   }
 

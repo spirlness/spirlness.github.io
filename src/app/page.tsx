@@ -94,9 +94,11 @@ export default function Home() {
           <p className="max-w-3xl text-base leading-relaxed text-stone-700">
             {siteProfile.currentWork}
           </p>
-          <a href="#featured-research" aria-label="Explore featured research" className="hidden size-9 items-center justify-center rounded-full border border-stone-200 text-stone-500 transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:inline-flex">
-            <ArrowDown className="size-4" aria-hidden="true" />
-          </a>
+          {projects.length > 0 && (
+            <a href="#featured-research" aria-label="Explore featured research" className="hidden size-9 items-center justify-center rounded-full border border-stone-200 text-stone-500 transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:inline-flex">
+              <ArrowDown className="size-4" aria-hidden="true" />
+            </a>
+          )}
         </div>
 
         {projects.length > 0 && (

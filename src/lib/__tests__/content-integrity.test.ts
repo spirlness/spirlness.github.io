@@ -6,13 +6,14 @@ import {
   buildKnownPaths,
   checkContentIntegrity,
 } from "../content-integrity";
+import { getAllProjects } from "../projects";
 
 describe("checkContentIntegrity", () => {
   it("validates and compiles every repository content item", async () => {
     const summary = await checkContentIntegrity();
 
     expect(summary.posts).toBeGreaterThan(0);
-    expect(summary.projects).toBeGreaterThan(0);
+    expect(summary.projects).toBe(getAllProjects().length);
     expect(summary.updates).toBeGreaterThan(0);
     expect(summary.publications).toBeGreaterThan(0);
   });
@@ -47,15 +48,15 @@ describe("assertTargetsResolvable", () => {
     ).toThrow(/Relative asset path "blog\/a\/" is not supported/);
   });
 
-  it("still resolves a site-absolute image that exists under public/", () => {
+  it("still resolves a site-absolute asset that exists under public/", () => {
     const targets = extractLocalTargets(
-      "![diagram](/projects/project-1.svg)",
+      "![diagram](/environments/potsdamer_platz_1k.hdr)",
       origin
     );
 
     expect(targets).toEqual({
       links: [],
-      assets: ["/projects/project-1.svg"],
+      assets: ["/environments/potsdamer_platz_1k.hdr"],
       relative: [],
     });
     expect(() =>

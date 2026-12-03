@@ -11,8 +11,6 @@ for (const [route, mobile] of [
   ["/publications/", true],
   ["/blog/how-this-site-is-built/", false],
   [article, true],
-  ["/projects/neural-symbolic-physics/", true],
-  ["/projects/algorithmic-resilience-benchmark/", false],
   ["/blog/tag/web/", true],
 ] as const) {
   test(`accessible structure and contrast on ${route}`, { tag: mobile ? "@mobile" : [] }, async ({ page }) => {

@@ -103,22 +103,11 @@ test.describe("academic site pages", () => {
     }
   });
 
-  test("opens a project detail page and follows internal links", { tag: "@mobile" }, async ({ page }) => {
+  test("shows the empty projects state", { tag: "@mobile" }, async ({ page }) => {
     await page.goto("/projects/");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Projects");
-    await page.getByRole("link", { name: /Neural-Symbolic Physics/ }).click();
-    await expectPath(page, "/projects/neural-symbolic-physics/");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Neural-Symbolic Physics");
-    await expect(page.getByRole("img", { name: "Neural-Symbolic Physics" })).toBeVisible();
-    await expect(page.getByText("Deep Learning", { exact: true })).toBeVisible();
-
-    await expect(page.getByRole("link", { name: "Code", exact: true })).toHaveCount(0);
-    await expect(page.getByRole("link", { name: "Paper", exact: true })).toHaveCount(0);
-    await page.getByRole("link", { name: "All Projects" }).click();
-    await expectPath(page, "/projects/");
-    await page.getByRole("link", { name: /Algorithmic Resilience Benchmark/ }).click();
-    await expectPath(page, "/projects/algorithmic-resilience-benchmark/");
-    await expect(page.getByRole("link", { name: "Code", exact: true })).toHaveCount(0);
+    await expect(page.getByText("No projects found yet. Check back soon!")).toBeVisible();
+    await expectNoHorizontalOverflow(page);
   });
 
   test("uses the BibTeX dialog and clipboard interaction", async ({ page }) => {
@@ -218,7 +207,6 @@ test.describe("academic site pages", () => {
     // A top-level route and a nested one under it both light their section.
     const cases = [
       ["/publications/", "PUBLICATIONS"],
-      ["/projects/neural-symbolic-physics/", "PROJECTS"],
       ["/blog/tag/physics/", "BLOG"],
     ] as const;
 

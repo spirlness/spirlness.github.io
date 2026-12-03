@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 
 const origin = "http://127.0.0.1:3000";
-const routes = ["/", "/publications/", "/blog/algorithmic-resilience/", "/projects/neural-symbolic-physics/"];
+const routes = ["/", "/publications/", "/blog/algorithmic-resilience/", "/projects/"];
 const browser = await chromium.launch();
 const results = [];
 try {
