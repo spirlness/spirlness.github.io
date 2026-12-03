@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("external links retain their names and announce the new tab as a description", async ({ page }) => {
   await page.goto("/");
-  const githubLink = page.getByRole("link", { name: "GitHub", exact: true });
+  const githubLink = page.getByRole("link", { name: "GitHub", exact: true }).first();
   await expect(githubLink).toBeVisible();
   await expect(githubLink).toHaveAccessibleName("GitHub");
   await expect(githubLink).toHaveAccessibleDescription("Opens in a new tab.");
