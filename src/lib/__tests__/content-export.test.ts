@@ -13,7 +13,7 @@ it("checks the complete export and cleans CMS and draft artifacts only in clean 
   }
   function check(...args: string[]) {
     return spawnSync(process.execPath, [
-      "--import", path.resolve("node_modules/tsx/dist/loader.mjs"),
+      "--import", import.meta.resolve("tsx"),
       path.resolve("scripts/content-export.mjs"), ...args,
     ], { cwd: fixture, encoding: "utf8", env: { ...process.env, TSX_TSCONFIG_PATH: path.resolve("tsconfig.json") } });
   }
