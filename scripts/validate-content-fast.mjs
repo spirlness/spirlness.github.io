@@ -271,7 +271,9 @@ function buildKnownPaths(posts, projects) {
 
 function loadCitationKeys() {
   if (!fs.existsSync(bibPath)) {
-    return { keys: new Set(), error: `missing ${relative(bibPath)}` };
+    // An empty framework has no bibliography yet; any [@key] in a post is
+    // still reported below because the key set stays empty.
+    return { keys: new Set(), error: null };
   }
   try {
     const parsed = parseBibtex(fs.readFileSync(bibPath, "utf8"), {

@@ -6,10 +6,12 @@ import sitemap from "./sitemap";
 describe("sitemap", () => {
   it("includes every generated tag page", () => {
     const urls = sitemap().map((entry) => entry.url);
+    const tags = new Set(getAllPostFrontmatter().flatMap((post) => post.tags));
 
-    expect(urls).toContain("https://spirlness.github.io/blog/tag/physics/");
-    expect(urls).toContain("https://spirlness.github.io/blog/tag/deep-learning/");
-    expect(urls).toContain("https://spirlness.github.io/blog/tag/resilience/");
+    expect(urls.filter((url) => url.includes("/blog/tag/"))).toHaveLength(tags.size);
+    for (const tag of tags) {
+      expect(urls).toContain(`https://spirlness.github.io/blog/tag/${tag}/`);
+    }
   });
 
   it("derives project lastmod from project frontmatter", () => {

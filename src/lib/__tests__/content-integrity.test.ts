@@ -7,15 +7,18 @@ import {
   checkContentIntegrity,
 } from "../content-integrity";
 import { getAllProjects } from "../projects";
+import { getAllPostFrontmatter } from "../posts";
+import { getAllUpdates } from "../updates";
+import { getAllPublications } from "../bibtex";
 
 describe("checkContentIntegrity", () => {
   it("validates and compiles every repository content item", async () => {
     const summary = await checkContentIntegrity();
 
-    expect(summary.posts).toBeGreaterThan(0);
+    expect(summary.posts).toBe(getAllPostFrontmatter().length);
     expect(summary.projects).toBe(getAllProjects().length);
-    expect(summary.updates).toBeGreaterThan(0);
-    expect(summary.publications).toBeGreaterThan(0);
+    expect(summary.updates).toBe(getAllUpdates().length);
+    expect(summary.publications).toBe(getAllPublications().length);
   });
 
   it("knows the exported metadata files that do not live under public/", () => {

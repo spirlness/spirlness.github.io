@@ -18,17 +18,17 @@ test.describe("metadata bytes (S3 regression)", () => {
     expect(r.headers()["content-type"]).toContain("xml");
     const xml = await r.text();
     expect(xml).toContain('<rss version="2.0"');
-    expect(xml).toContain("<pubDate>");
+    expect(xml).toContain("<lastBuildDate>");
   });
 
-  test("sitemap lists trailing-slash pages and tag routes", async ({
+  test("sitemap lists trailing-slash pages", async ({
     request,
   }) => {
     const r = await request.get("/sitemap.xml");
     expect(r.status()).toBe(200);
     const xml = await r.text();
     expect(xml).toContain("https://spirlness.github.io/blog/");
-    expect(xml).toContain("/blog/tag/physics/");
+    expect(xml).toContain("https://spirlness.github.io/projects/");
   });
 
   test("robots allows and points at sitemap", async ({ request }) => {

@@ -127,8 +127,9 @@ export default function Home() {
           </section>
         )}
 
-        <section className="border-t border-stone-200 py-16 sm:py-20">
-          <SectionHeading title="Selected publications" href="/publications/" />
+        {publications.length > 0 && (
+          <section className="border-t border-stone-200 py-16 sm:py-20">
+            <SectionHeading title="Selected publications" href="/publications/" />
           <div>
             {publications.map((publication) => (
               <article key={publication.id} className="grid gap-3 border-b border-stone-100 py-6 last:border-0 sm:grid-cols-[4.5rem_1fr] sm:gap-5">
@@ -146,7 +147,8 @@ export default function Home() {
               </article>
             ))}
           </div>
-        </section>
+          </section>
+        )}
 
         <section className="border-t border-stone-200 py-16 sm:py-20">
           <SectionHeading title="Research interests" />
@@ -160,7 +162,8 @@ export default function Home() {
           </div>
         </section>
 
-        <div className="grid gap-16 border-t border-stone-200 py-16 sm:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
+        {(posts.length > 0 || updates.length > 0) && (
+          <div className={`grid gap-16 border-t border-stone-200 py-16 sm:py-20 lg:gap-20 ${posts.length > 0 && updates.length > 0 ? "lg:grid-cols-[1.15fr_0.85fr]" : ""}`}>
           {posts.length > 0 && (
             <section>
               <SectionHeading title="Recent writing" href="/blog/" />
@@ -181,6 +184,7 @@ export default function Home() {
             </section>
           )}
 
+          {updates.length > 0 && (
           <section>
             <SectionHeading title="Latest updates" />
             <ol>
@@ -203,7 +207,9 @@ export default function Home() {
               ))}
             </ol>
           </section>
-        </div>
+          )}
+          </div>
+        )}
 
         <section className="relative overflow-hidden rounded-2xl bg-[#153635] px-6 py-10 text-white sm:px-10 sm:py-12">
           <div className="max-w-2xl">

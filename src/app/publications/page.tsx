@@ -9,6 +9,7 @@ import { isSafeHttpUrl } from "@/lib/links";
 import { JsonLd } from "@/components/meta/JsonLd";
 import { buildPageMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { EmptyState } from "@/components/ui/EmptyState";
 import { PublicationItem } from "@/components/publications/PublicationItem";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -57,27 +58,31 @@ export default function PublicationsPage() {
           description={siteProfile.publicationsIntro}
         />
 
-        {years.map((year) => (
-          <section key={year} className="mb-12 relative">
-            <div className="absolute -left-16 top-6 hidden lg:block">
-              <span className="text-2xl font-display font-bold text-gray-600 rotate-180 [writing-mode:vertical-lr]">
+        {publications.length === 0 ? (
+          <EmptyState>No publications found yet. Check back soon!</EmptyState>
+        ) : (
+          years.map((year) => (
+            <section key={year} className="mb-12 relative">
+              <div className="absolute -left-16 top-6 hidden lg:block">
+                <span className="text-2xl font-display font-bold text-gray-600 rotate-180 [writing-mode:vertical-lr]">
+                  {year}
+                </span>
+              </div>
+              <h2 className="text-2xl font-display font-bold text-gray-600 mb-6 lg:sr-only">
                 {year}
-              </span>
-            </div>
-            <h2 className="text-2xl font-display font-bold text-gray-600 mb-6 lg:sr-only">
-              {year}
-            </h2>
-            <div className="space-y-2">
-              {grouped[year].map((pub) => (
-                <PublicationItem
-                  key={pub.id}
-                  pub={pub}
-                  bibtex={formatBibtex(pub)}
-                />
-              ))}
-            </div>
-          </section>
-        ))}
+              </h2>
+              <div className="space-y-2">
+                {grouped[year].map((pub) => (
+                  <PublicationItem
+                    key={pub.id}
+                    pub={pub}
+                    bibtex={formatBibtex(pub)}
+                  />
+                ))}
+              </div>
+            </section>
+          ))
+        )}
       </div>
     </main>
   );

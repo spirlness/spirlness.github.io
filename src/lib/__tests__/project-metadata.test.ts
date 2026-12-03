@@ -1,7 +1,7 @@
 import { expect, it, vi } from "vitest";
 import { compileContent } from "../mdx";
 
-const { project } = vi.hoisted(() => ({
+const { project, post } = vi.hoisted(() => ({
   project: {
     id: "sample-project",
     title: "Sample Project",
@@ -11,11 +11,23 @@ const { project } = vi.hoisted(() => ({
     mediaType: "image" as const,
     tags: [],
   },
+  post: {
+    slug: "sample-post",
+    title: "Sample Post",
+    date: "2024-01-01",
+    excerpt: "A sample post excerpt.",
+    tags: [],
+  },
 }));
 
 vi.mock("../projects", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../projects")>()),
   getProjectById: () => project,
+}));
+
+vi.mock("../posts", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../posts")>()),
+  getPostFrontmatter: () => post,
 }));
 
 vi.mock("../mdx", () => ({
@@ -34,8 +46,8 @@ it("produces project metadata without compiling its MDX body", async () => {
 
 
 it("produces blog metadata without compiling its MDX body", async () => {
-  const metadata = await generatePostMetadata({ params: Promise.resolve({ slug: "how-this-site-is-built" }) });
-  expect(metadata.title).toBe("这个网站是如何构建的");
-  expect(metadata.description).toContain("Next.js");
+  const metadata = await generatePostMetadata({ params: Promise.resolve({ slug: "sample-post" }) });
+  expect(metadata.title).toBe("Sample Post");
+  expect(metadata.description).toContain("sample post excerpt");
   expect(compileContent).not.toHaveBeenCalled();
 });

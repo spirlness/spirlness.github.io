@@ -1,5 +1,13 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { compileContent } from "../mdx";
+
+vi.mock("../bibtex", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../bibtex")>()),
+  getAllPublications: () => [
+    { id: "li2024deep", type: "article", title: "Deep Learning for Physics Simulation", authors: "Li, Fuying", year: "2024" },
+    { id: "li2023neural", type: "inproceedings", title: "Neural-Symbolic Physics", authors: "Li, Fuying", year: "2023" },
+  ],
+}));
 
 describe("compileContent", () => {
   it("creates stable unique ids and a table of contents", async () => {
