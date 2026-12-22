@@ -17,10 +17,11 @@ export default async function BlogPage() {
   const tags = getAllTags(posts);
 
   return (
-    <div className="distill-grid py-16">
+    <div className="distill-grid py-14 sm:py-16">
       <div />
       <main id="main-content" tabIndex={-1}>
         <PageHeader
+          eyebrow="Essays & Notes"
           title="Blog"
           description="Thoughts on physics, computing, and everything in between."
         />
@@ -28,22 +29,24 @@ export default async function BlogPage() {
         {tags.length > 0 && (
           <nav
             aria-label="Tags"
-            className="mb-16 flex flex-wrap gap-2 border-b border-gray-100 pb-8"
+            className="mb-10 flex flex-wrap items-center gap-2"
           >
             {tags.map(({ tag, count }) => (
               <SmartLink
                 key={tag}
                 href={`/blog/tag/${tag}/`}
-                className="text-sm font-mono px-3 py-1 rounded-full bg-gray-100 text-gray-600 hover:text-accent hover:bg-orange-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-outline-subtle bg-surface-card px-3.5 py-1 font-sans text-xs font-medium text-stone-700 transition-colors hover:border-accent/40 hover:bg-accent-container hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
               >
-                #{tag}
-                <span className="ml-1 text-gray-600">{count}</span>
+                <span>#{tag}</span>
+                <span className="font-mono text-[11px] text-stone-500">
+                  {count}
+                </span>
               </SmartLink>
             ))}
           </nav>
         )}
 
-        <div className="space-y-16">
+        <div className="space-y-5">
           {posts.length > 0 ? (
             posts.map((post) => (
               <PostCard

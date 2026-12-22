@@ -17,7 +17,7 @@ export function BibTeXButton({ bibtex }: { bibtex: string }) {
         aria-haspopup="dialog"
         aria-expanded={open}
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-1 text-sm font-medium text-orange-700 hover:text-orange-800 transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1"
+        className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-outline-subtle bg-surface-low px-3.5 py-1.5 font-sans text-xs font-medium text-stone-700 transition-colors hover:border-outline-strong hover:bg-surface-tonal hover:text-stone-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
       >
         <Quote size={14} aria-hidden="true" />
         <span>BibTeX</span>

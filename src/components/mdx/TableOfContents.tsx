@@ -93,7 +93,7 @@ export function TableOfContents({ headings }: { headings: TocHeading[] }) {
         aria-expanded={expanded}
         aria-controls={navigationId}
         onClick={() => setExpanded((value) => !value)}
-        className="min-[1400px]:hidden inline-flex items-center justify-between gap-4 w-full rounded-md border border-gray-200 px-4 py-3 font-display text-sm text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="min-[1400px]:hidden inline-flex items-center justify-between gap-4 w-full rounded-xl border border-outline-subtle bg-surface-card px-4 py-3 font-sans text-sm font-medium text-stone-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
         Contents <span aria-hidden="true">{expanded ? "−" : "+"}</span>
       </button>
@@ -102,10 +102,10 @@ export function TableOfContents({ headings }: { headings: TocHeading[] }) {
         aria-label="Table of contents"
         className={`${expanded ? "block" : "hidden"} min-[1400px]:block mt-3 min-[1400px]:mt-0 max-h-[50dvh] min-[1400px]:max-h-[calc(100dvh-8rem)] overflow-y-auto`}
       >
-        <p lang="en" className="hidden min-[1400px]:block text-xs font-display font-bold tracking-widest text-gray-600 uppercase mb-3">
+        <p lang="en" className="hidden min-[1400px]:block font-sans text-xs font-semibold tracking-[0.14em] text-stone-500 uppercase mb-3">
           Contents
         </p>
-        <ul className="space-y-0.5 border-l border-gray-100">
+        <ul className="space-y-0.5 border-l border-outline-subtle">
           {headings.map((heading) => {
             const active = activeId === heading.id;
             return (
@@ -125,12 +125,12 @@ export function TableOfContents({ headings }: { headings: TocHeading[] }) {
                     // The anchor's default action preserves the hash and history.
                   }}
                   aria-current={active ? "location" : undefined}
-                  className={`block text-sm leading-snug py-1 border-l-2 -ml-px pl-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-r-sm ${
+                  className={`block font-sans text-xs leading-snug py-1.5 border-l-2 -ml-px pl-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-r-sm ${
                     heading.level === 3 ? "pl-6" : ""
                   } ${
                     active
-                      ? "border-accent text-accent"
-                      : "border-transparent text-gray-600 hover:text-accent"
+                      ? "border-accent font-medium text-accent"
+                      : "border-transparent text-stone-600 hover:text-stone-950"
                   }`}
                 >
                   {heading.text}

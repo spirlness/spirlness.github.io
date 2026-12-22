@@ -24,8 +24,8 @@ export function References({ references }: ReferencesProps) {
   }
 
   return (
-    <section className="not-prose mt-24 pt-12 border-t border-gray-100">
-      <h2 className="text-2xl font-bold mb-8 font-display text-gray-800 border-b border-gray-100 pb-2">
+    <section className="not-prose mt-20 pt-12 border-t border-outline-subtle">
+      <h2 className="font-display text-2xl tracking-[-0.015em] text-stone-950 border-b border-outline-subtle pb-3 mb-8">
         References
       </h2>
       <ol className="space-y-6">
@@ -34,19 +34,19 @@ export function References({ references }: ReferencesProps) {
             <li
               key={pub.id}
               id={`ref-${index + 1}`}
-              className="flex gap-4 text-gray-700"
+              className="flex gap-4 text-stone-700"
             >
-              <span className="font-mono text-gray-600 flex-none">
+              <span className="font-mono text-sm text-stone-500 flex-none">
                 [{index + 1}]
               </span>
               <div>
-                <p className="font-medium text-gray-900 leading-snug">
+                <p className="font-medium text-stone-900 leading-snug">
                   {pub.title}
                 </p>
-                <p className="text-sm text-gray-600 italic mt-1">
+                <p className="text-sm text-stone-600 italic mt-1">
                   {pub.authors} — {pub.journal || pub.booktitle} ({pub.year})
                 </p>
-                <div className="flex flex-wrap gap-4 mt-2">
+                <div className="flex flex-wrap gap-2 mt-3">
                   {getPublicationLinks(pub, ["pdf", "project", "code", "arxiv"]).map((link) => (
                     <ActionLink key={link.kind} href={link.href} icon={icons[link.kind]}>
                       {link.label}

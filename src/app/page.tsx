@@ -21,11 +21,18 @@ function UpdateTimelineIcon({ icon }: { icon: UpdateIcon }) {
 
 function SectionHeading({ title, href }: { title: string; href?: string }) {
   return (
-    <div className="mb-8 flex items-baseline justify-between gap-4 border-b border-stone-200 pb-4 font-sans">
-      <h2 className="text-xl font-medium tracking-tight text-stone-900">{title}</h2>
+    <div className="mb-8 flex items-baseline justify-between gap-4 border-b border-outline-subtle pb-4 font-sans">
+      <h2 className="text-lg font-medium tracking-tight text-stone-900">{title}</h2>
       {href && (
-        <SmartLink href={href} className="group inline-flex shrink-0 items-center gap-2 text-sm font-medium text-accent hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4">
-          View all <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+        <SmartLink
+          href={href}
+          className="group inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-sm font-medium text-accent transition-colors hover:bg-accent-container/70 hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4"
+        >
+          View all{" "}
+          <ArrowRight
+            className="size-4 transition-transform group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
         </SmartLink>
       )}
     </div>
@@ -62,27 +69,42 @@ export default function Home() {
       <main id="main-content" tabIndex={-1}>
         <section className="grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.03fr_0.97fr] lg:gap-16 lg:py-24">
           <div>
-            <p className="mb-7 font-sans text-base text-accent">
-              {siteProfile.name} <span className="mx-2 text-stone-300" aria-hidden="true">/</span> {siteProfile.authorRole}
+            <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-outline-subtle bg-surface-card px-3.5 py-1.5 font-sans text-xs font-medium text-stone-700">
+              <span className="text-accent">{siteProfile.name}</span>
+              <span className="text-stone-300" aria-hidden="true">
+                /
+              </span>
+              <span>{siteProfile.authorRole}</span>
             </p>
-            <h1 className="max-w-[12ch] font-display text-[3.4rem] leading-[1.04] tracking-[-0.025em] text-stone-950 sm:text-[4.5rem] lg:text-[4.65rem]">
+            <h1 className="max-w-[12ch] font-display text-[3.3rem] leading-[1.04] tracking-[-0.025em] text-stone-950 sm:text-[4.4rem] lg:text-[4.6rem]">
               {siteProfile.heroTitle.join(" ")}
             </h1>
-            <p className="mt-7 max-w-xl text-[1.2rem] leading-[1.8] text-stone-600">
+            <p className="mt-7 max-w-xl text-[1.15rem] leading-[1.8] text-stone-600">
               {siteProfile.researchSummary}
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3 font-sans">
-              <SmartLink href="/projects/" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#153635] px-6 text-sm font-medium text-white transition-colors hover:bg-[#214b48] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4">
-                Explore my research <ArrowRight className="size-4" aria-hidden="true" />
+              <SmartLink
+                href="/projects/"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 text-sm font-medium text-white transition-colors hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4"
+              >
+                Explore my research{" "}
+                <ArrowRight className="size-4" aria-hidden="true" />
               </SmartLink>
-              <SmartLink href="/publications/" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-stone-300 px-6 text-sm font-medium text-stone-800 transition-colors hover:border-stone-500 hover:bg-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4">
+              <SmartLink
+                href="/publications/"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-outline-strong/80 bg-surface-card px-6 text-sm font-medium text-stone-800 transition-colors hover:border-brand/40 hover:bg-brand-container/50 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4"
+              >
                 <BookOpen className="size-4" aria-hidden="true" /> Read publications
               </SmartLink>
             </div>
-            <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-stone-200 pt-5 font-sans text-sm text-stone-600">
-              <span>Find me on</span>
+            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-outline-subtle pt-5 font-sans text-sm text-stone-600">
+              <span className="text-stone-500">Find me on</span>
               {siteProfile.links.map((link) => (
-                <SmartLink key={link.href} href={link.href} className="font-medium text-stone-800 underline decoration-stone-300 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                <SmartLink
+                  key={link.href}
+                  href={link.href}
+                  className="font-medium text-stone-800 underline decoration-outline-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                >
                   {link.label}
                 </SmartLink>
               ))}
@@ -91,12 +113,18 @@ export default function Home() {
           <ResearchMap />
         </section>
 
-        <div className="grid gap-3 border-y border-stone-200 py-5 sm:grid-cols-[auto_1fr_auto] sm:items-center sm:gap-5">
-          <span className="font-sans text-sm font-medium text-accent">Current focus</span>
+        <div className="grid gap-3 rounded-2xl border border-outline-subtle bg-surface-card px-5 py-5 sm:grid-cols-[auto_1fr_auto] sm:items-center sm:gap-6 sm:px-7">
+          <span className="inline-flex w-fit items-center rounded-full bg-accent-container px-3 py-1 font-sans text-xs font-medium text-on-accent-container">
+            Current focus
+          </span>
           <p className="max-w-3xl text-base leading-relaxed text-stone-700">
             {siteProfile.currentWork}
           </p>
-          <a href="#featured-research" aria-label="Explore featured research" className="hidden size-9 items-center justify-center rounded-full border border-stone-200 text-stone-500 transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:inline-flex">
+          <a
+            href="#featured-research"
+            aria-label="Explore featured research"
+            className="hidden size-10 items-center justify-center rounded-full border border-outline-subtle bg-surface-low text-stone-600 transition-colors hover:border-brand/40 hover:bg-brand-container/60 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:inline-flex"
+          >
             <ArrowDown className="size-4" aria-hidden="true" />
           </a>
         </div>
@@ -104,24 +132,55 @@ export default function Home() {
         {projects.length > 0 && (
           <section id="featured-research" className="scroll-mt-28 py-16 sm:py-20">
             <SectionHeading title="Featured research" href="/projects/" />
-            <div className={`grid gap-x-8 gap-y-12 ${projects.length > 1 ? "md:grid-cols-2" : ""}`}>
+            <div
+              className={`grid gap-6 ${
+                projects.length > 1 ? "md:grid-cols-2" : ""
+              }`}
+            >
               {projects.map((project, index) => (
-                <article key={project.id} className="group min-w-0">
-                  <SmartLink href={projectHref(project.id)} className="block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4">
+                <article
+                  key={project.id}
+                  className="group min-w-0 overflow-hidden rounded-2xl border border-outline-subtle bg-surface-card transition-all duration-200 hover:border-outline-strong hover:shadow-[0_14px_34px_-24px_rgba(21,54,53,0.45)]"
+                >
+                  <SmartLink
+                    href={projectHref(project.id)}
+                    className="flex h-full flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+                  >
                     {project.thumbnail && (
-                      <div className="relative mb-5 aspect-[16/9] overflow-hidden rounded-xl bg-[#153635]">
-                        <ProjectMedia title={project.title} src={project.thumbnail} mediaType={project.mediaType} priority={index === 0} className="object-cover transition-transform duration-500 group-hover:scale-[1.025]" sizes="(max-width: 768px) calc(100vw - 40px), 530px" />
+                      <div className="relative aspect-[16/9] overflow-hidden border-b border-outline-subtle/70 bg-brand">
+                        <ProjectMedia
+                          title={project.title}
+                          src={project.thumbnail}
+                          mediaType={project.mediaType}
+                          priority={index === 0}
+                          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                          sizes="(max-width: 768px) calc(100vw - 40px), 530px"
+                        />
                       </div>
                     )}
-                    <div className="mb-3 flex items-center justify-between gap-4 font-sans text-sm text-stone-500">
-                      <span>{project.tags?.slice(0, 2).join(" / ")}</span>
-                      <time dateTime={project.date}>{project.date}</time>
+                    <div className="flex flex-1 flex-col justify-between p-6">
+                      <div>
+                        <div className="mb-3 flex items-center justify-between gap-4 font-sans text-xs text-stone-500">
+                          <span>{project.tags?.slice(0, 2).join(" / ")}</span>
+                          <time dateTime={project.date} className="font-mono">
+                            {project.date}
+                          </time>
+                        </div>
+                        <h3 className="font-display text-[1.7rem] leading-tight tracking-[-0.015em] text-stone-950 transition-colors group-hover:text-accent">
+                          {project.title}
+                        </h3>
+                        <p className="mt-3 text-[0.975rem] leading-relaxed text-stone-600">
+                          {project.description}
+                        </p>
+                      </div>
+                      <span className="mt-5 inline-flex items-center gap-1.5 font-sans text-sm font-medium text-brand transition-colors group-hover:text-accent">
+                        View project{" "}
+                        <ArrowRight
+                          className="size-4 transition-transform group-hover:translate-x-1"
+                          aria-hidden="true"
+                        />
+                      </span>
                     </div>
-                    <h3 className="font-display text-[1.85rem] leading-tight text-stone-900 transition-colors group-hover:text-accent">{project.title}</h3>
-                    <p className="mt-3 leading-relaxed text-stone-600">{project.description}</p>
-                    <span className="mt-4 inline-flex items-center gap-2 font-sans text-sm font-medium text-stone-800">
-                      View project <ArrowRight className="size-4 text-accent transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                    </span>
                   </SmartLink>
                 </article>
               ))}
@@ -129,19 +188,32 @@ export default function Home() {
           </section>
         )}
 
-        <section className="border-t border-stone-200 py-16 sm:py-20">
+        <section className="border-t border-outline-subtle py-16 sm:py-20">
           <SectionHeading title="Selected publications" href="/publications/" />
-          <div>
+          <div className="rounded-2xl border border-outline-subtle bg-surface-card px-6 sm:px-7 divide-y divide-outline-subtle/75">
             {publications.map((publication) => (
-              <article key={publication.id} className="grid gap-3 border-b border-stone-100 py-6 last:border-0 sm:grid-cols-[4.5rem_1fr] sm:gap-5">
-                <span className="font-sans text-sm text-stone-500 sm:pt-1">{publication.year}</span>
+              <article
+                key={publication.id}
+                className="grid gap-3 py-6 sm:grid-cols-[4.5rem_1fr] sm:gap-6"
+              >
+                <span className="inline-flex h-fit w-fit items-center rounded-full bg-brand-container/70 px-2.5 py-0.5 font-mono text-xs font-medium text-on-brand-container sm:mt-1">
+                  {publication.year}
+                </span>
                 <div>
-                  <h3 className="font-display text-2xl leading-snug text-stone-900">{publication.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-stone-600">{publication.authors}</p>
+                  <h3 className="font-display text-[1.45rem] leading-snug tracking-[-0.01em] text-stone-950">
+                    {publication.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-stone-600">
+                    {publication.authors}
+                  </p>
                   <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-stone-600">
-                    <span className="italic">{publication.journal || publication.booktitle}</span>
+                    <span className="italic">
+                      {publication.journal || publication.booktitle}
+                    </span>
                     {publication.verification === "unverified" && (
-                      <span className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 font-sans text-xs text-amber-900">Details pending verification</span>
+                      <span className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 font-sans text-xs text-amber-900">
+                        Details pending verification
+                      </span>
                     )}
                   </div>
                 </div>
@@ -150,31 +222,58 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="border-t border-stone-200 py-16 sm:py-20">
+        <section className="border-t border-outline-subtle py-16 sm:py-20">
           <SectionHeading title="Research interests" />
-          <div className="grid gap-x-10 gap-y-10 md:grid-cols-3">
-            {siteProfile.focusAreas.map((area) => (
-              <div key={area.title}>
-                <h3 className="font-display text-2xl leading-tight text-stone-900">{area.title}</h3>
-                <p className="mt-3 text-[0.9375rem] leading-relaxed text-stone-600">{area.description}</p>
+          <div className="grid gap-5 md:grid-cols-3">
+            {siteProfile.focusAreas.map((area, index) => (
+              <div
+                key={area.title}
+                className="rounded-2xl border border-outline-subtle bg-surface-card p-6"
+              >
+                <span className="font-mono text-xs font-medium text-accent">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-3 font-display text-2xl leading-tight tracking-[-0.015em] text-stone-950">
+                  {area.title}
+                </h3>
+                <p className="mt-3 text-[0.9375rem] leading-relaxed text-stone-600">
+                  {area.description}
+                </p>
               </div>
             ))}
           </div>
         </section>
 
-        <div className="grid gap-16 border-t border-stone-200 py-16 sm:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
+        <div className="grid gap-12 border-t border-outline-subtle py-16 sm:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           {posts.length > 0 && (
             <section>
               <SectionHeading title="Recent writing" href="/blog/" />
-              <div className="space-y-7">
+              <div className="space-y-4">
                 {posts.map((post) => (
-                  <article key={post.slug}>
-                    <SmartLink href={postHref(post.slug)} className="group block rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4">
-                      <time className="font-sans text-sm text-stone-500" dateTime={post.date}>{post.date}</time>
-                      <h3 className="mt-2 font-display text-2xl leading-tight text-stone-900 transition-colors group-hover:text-accent">{post.title}</h3>
-                      <p className="mt-2 leading-relaxed text-stone-600">{post.excerpt}</p>
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        {post.tags.map((tag) => <Tag key={tag}>{tag}</Tag>)}
+                  <article
+                    key={post.slug}
+                    className="rounded-2xl border border-outline-subtle bg-surface-card p-6 transition-all duration-200 hover:border-outline-strong hover:shadow-[0_12px_30px_-22px_rgba(21,54,53,0.4)]"
+                  >
+                    <SmartLink
+                      href={postHref(post.slug)}
+                      className="group block rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4"
+                    >
+                      <time
+                        className="font-mono text-xs text-stone-500"
+                        dateTime={post.date}
+                      >
+                        {post.date}
+                      </time>
+                      <h3 className="mt-2 font-display text-[1.45rem] leading-tight tracking-[-0.015em] text-stone-950 transition-colors group-hover:text-accent">
+                        {post.title}
+                      </h3>
+                      <p className="mt-2 text-[0.95rem] leading-relaxed text-stone-600">
+                        {post.excerpt}
+                      </p>
+                      <div className="mt-3.5 flex flex-wrap gap-1.5">
+                        {post.tags.map((tag) => (
+                          <Tag key={tag}>{tag}</Tag>
+                        ))}
                       </div>
                     </SmartLink>
                   </article>
@@ -185,42 +284,74 @@ export default function Home() {
 
           <section>
             <SectionHeading title="Latest updates" />
-            <ol>
-              {updates.slice(0, 5).map((update) => (
-                <li key={`${update.date}-${update.content}`} className="relative flex gap-4 border-b border-stone-100 py-4 first:pt-0 last:border-0">
-                  <div className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full border border-stone-200 bg-white">
-                    <UpdateTimelineIcon icon={update.icon} />
-                  </div>
-                  <div>
-                    <time className="font-sans text-xs text-stone-500" dateTime={update.date}>{update.date}</time>
-                    {isSafeHref(update.link) ? (
-                      <SmartLink href={update.link} {...(isExternalHref(update.link) ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="mt-1 block text-[0.9375rem] leading-relaxed text-stone-700 transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
-                        {update.content}
-                      </SmartLink>
-                    ) : (
-                      <p className="mt-1 text-[0.9375rem] leading-relaxed text-stone-700">{update.content}</p>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <div className="rounded-2xl border border-outline-subtle bg-surface-card p-6">
+              <ol className="divide-y divide-outline-subtle/75">
+                {updates.slice(0, 5).map((update) => (
+                  <li
+                    key={`${update.date}-${update.content}`}
+                    className="relative flex gap-4 py-4 first:pt-0 last:pb-0"
+                  >
+                    <div className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full border border-outline-subtle bg-surface-low">
+                      <UpdateTimelineIcon icon={update.icon} />
+                    </div>
+                    <div>
+                      <time
+                        className="font-mono text-xs text-stone-500"
+                        dateTime={update.date}
+                      >
+                        {update.date}
+                      </time>
+                      {isSafeHref(update.link) ? (
+                        <SmartLink
+                          href={update.link}
+                          {...(isExternalHref(update.link)
+                            ? { target: "_blank", rel: "noopener noreferrer" }
+                            : {})}
+                          className="mt-1 block text-[0.9375rem] leading-relaxed text-stone-700 transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                        >
+                          {update.content}
+                        </SmartLink>
+                      ) : (
+                        <p className="mt-1 text-[0.9375rem] leading-relaxed text-stone-700">
+                          {update.content}
+                        </p>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </section>
         </div>
 
-        <section className="relative overflow-hidden rounded-2xl bg-[#153635] px-6 py-10 text-white sm:px-10 sm:py-12">
+        <section className="relative overflow-hidden rounded-2xl bg-brand px-6 py-10 text-white sm:px-10 sm:py-12">
           <div className="max-w-2xl">
-            <h2 className="font-display text-3xl leading-tight sm:text-4xl">Let&apos;s explore a problem together.</h2>
-            <p className="mt-4 leading-relaxed text-white/75">{siteProfile.contactIntro}</p>
+            <h2 className="font-display text-3xl leading-tight sm:text-4xl">
+              Let&apos;s explore a problem together.
+            </h2>
+            <p className="mt-4 leading-relaxed text-white/75">
+              {siteProfile.contactIntro}
+            </p>
             <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 font-sans text-sm font-medium">
               {siteProfile.links.map((link) => (
-                <SmartLink key={link.href} href={link.href} className="inline-flex items-center rounded-sm text-white underline decoration-white/35 underline-offset-4 transition-colors hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-[#153635]">
+                <SmartLink
+                  key={link.href}
+                  href={link.href}
+                  className="inline-flex items-center rounded-sm text-white underline decoration-white/35 underline-offset-4 transition-colors hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-brand"
+                >
                   {link.label}
                 </SmartLink>
               ))}
             </div>
           </div>
-          <div className="pointer-events-none absolute -right-14 -top-24 size-72 rounded-full border border-white/10" aria-hidden="true" />
-          <div className="pointer-events-none absolute -right-3 -top-12 size-44 rounded-full border border-[#e6b197]/20" aria-hidden="true" />
+          <div
+            className="pointer-events-none absolute -right-14 -top-24 size-72 rounded-full border border-white/10"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute -right-3 -top-12 size-44 rounded-full border border-[#e6b197]/20"
+            aria-hidden="true"
+          />
         </section>
       </main>
     </div>

@@ -28,9 +28,9 @@ export const SideNote: React.FC<SideNoteProps> = ({ children, label = "Note" }) 
   return (
     <div className="relative">
       {/* Narrow view (incl. most laptops): collapsible inline note */}
-      <details className="min-[1400px]:hidden my-4 border-l-4 border-orange-200 bg-orange-50/30 p-4 rounded-r-md group/note">
+      <details className="min-[1400px]:hidden my-5 border-l-4 border-accent/40 bg-accent-container/45 p-4 rounded-r-xl group/note">
         <summary
-          className="flex cursor-pointer list-none items-center justify-between w-full text-sm font-medium text-orange-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-sm [&::-webkit-details-marker]:hidden"
+          className="flex cursor-pointer list-none items-center justify-between w-full font-sans text-sm font-medium text-on-accent-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-sm [&::-webkit-details-marker]:hidden"
         >
           <span>{label}</span>
           <span aria-hidden className="text-lg leading-none">
@@ -38,7 +38,7 @@ export const SideNote: React.FC<SideNoteProps> = ({ children, label = "Note" }) 
             <span className="hidden group-open/note:inline">−</span>
           </span>
         </summary>
-        <div className="mt-2 text-sm text-gray-700 leading-relaxed [&_p]:text-sm [&_p]:leading-relaxed [&_p]:mb-3">
+        <div className="mt-2 text-sm text-stone-700 leading-relaxed [&_p]:text-sm [&_p]:leading-relaxed [&_p]:mb-3">
           {children}
         </div>
       </details>
@@ -48,7 +48,7 @@ export const SideNote: React.FC<SideNoteProps> = ({ children, label = "Note" }) 
           变体把侧注内段落拉回 text-sm 小字号。 */}
       <aside
         aria-label={label}
-        className="hidden min-[1400px]:block absolute left-[calc(100%+2.5rem)] top-0 w-[240px] text-sm text-gray-600 italic border-l-2 border-orange-100 pl-4 leading-relaxed [&_p]:text-sm [&_p]:leading-relaxed [&_p]:text-gray-600 [&_p]:mb-2"
+        className="hidden min-[1400px]:block absolute left-[calc(100%+2.5rem)] top-0 w-[240px] text-sm text-stone-600 italic border-l-2 border-outline-subtle pl-4 leading-relaxed [&_p]:text-sm [&_p]:leading-relaxed [&_p]:text-stone-600 [&_p]:mb-2"
       >
         {children}
       </aside>

@@ -21,35 +21,37 @@ export const articleProse = [
   'max-w-none',
   'min-w-0',
 
-  // Headings
+  // Headings (DM Serif Display only ships 400 weight; prevent browser faux bold)
   'prose-headings:font-display',
-  'prose-headings:text-gray-800',
+  'prose-headings:font-normal',
+  'prose-headings:tracking-[-0.015em]',
+  'prose-headings:text-stone-900',
 
   // H2 headings
   'prose-h2:mt-12',
   'prose-h2:mb-6',
-  'prose-h2:pb-2',
+  'prose-h2:pb-2.5',
   'prose-h2:border-b',
-  'prose-h2:border-gray-100',
-  'prose-h2:text-2xl',
+  'prose-h2:border-outline-subtle',
+  'prose-h2:text-[1.75rem]',
 
   // H3 headings
   'prose-h3:mt-8',
   'prose-h3:mb-4',
-  'prose-h3:text-xl',
+  'prose-h3:text-[1.35rem]',
 
   // Blockquotes
-  'prose-blockquote:border-orange-200',
-  'prose-blockquote:bg-orange-50/20',
-  'prose-blockquote:rounded-r-lg',
-  'prose-blockquote:py-2',
+  'prose-blockquote:border-accent/40',
+  'prose-blockquote:bg-surface-low/80',
+  'prose-blockquote:rounded-r-xl',
+  'prose-blockquote:py-2.5',
   'prose-blockquote:pl-6',
-  'prose-blockquote:text-gray-600',
+  'prose-blockquote:text-stone-600',
 
   // Images & HR
-  'prose-img:rounded-lg',
+  'prose-img:rounded-xl',
   'prose-img:my-8',
-  'prose-hr:border-gray-100',
+  'prose-hr:border-outline-subtle',
 ].join(' ');
 
 /**
@@ -77,7 +79,7 @@ export const mdxComponents: MDXComponents = {
     return (
       <SmartLink
         href={href}
-        className={`text-accent font-medium underline underline-offset-2 decoration-orange-200 hover:decoration-accent ${className ?? ""}`}
+        className={`text-accent font-medium underline underline-offset-2 decoration-accent/35 hover:decoration-accent ${className ?? ""}`}
         {...props}
       >
         {children}

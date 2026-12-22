@@ -2,11 +2,14 @@
 
 import { useMemo, useState, type ReactNode } from "react";
 import {
+  BookOpen,
   Code,
   Database,
   ExternalLink,
   FileText,
+  FolderOpen,
   Presentation,
+  Terminal,
 } from "lucide-react";
 import type {
   MaterialCategory,
@@ -15,36 +18,82 @@ import type {
 import { ActionLink } from "@/components/ui/ActionLink";
 import { Tag } from "@/components/ui/Tag";
 
-const CATEGORY_LABELS: Record<MaterialCategory, string> = {
-  notes: "Notes",
-  slides: "Slides",
-  tutorial: "Tutorial",
-  dataset: "Dataset",
-  other: "Resource",
+const CATEGORY_META: Record<
+  MaterialCategory,
+  { label: string; icon: ReactNode }
+> = {
+  notes: {
+    label: "Notes",
+    icon: <BookOpen className="size-4" aria-hidden="true" />,
+  },
+  slides: {
+    label: "Slides",
+    icon: <Presentation className="size-4" aria-hidden="true" />,
+  },
+  tutorial: {
+    label: "Tutorial",
+    icon: <Terminal className="size-4" aria-hidden="true" />,
+  },
+  dataset: {
+    label: "Dataset",
+    icon: <Database className="size-4" aria-hidden="true" />,
+  },
+  other: {
+    label: "Resource",
+    icon: <FolderOpen className="size-4" aria-hidden="true" />,
+  },
 };
 
 function buildMaterialLinks(material: MaterialFrontmatter): {
   href: string;
   label: string;
   icon: ReactNode;
+  primary?: boolean;
 }[] {
   const links = material.links;
   if (!links) return [];
-  const items: { href: string; label: string; icon: ReactNode }[] = [];
+  const items: {
+    href: string;
+    label: string;
+    icon: ReactNode;
+    primary?: boolean;
+  }[] = [];
   if (links.pdf) {
-    items.push({ href: links.pdf, label: "PDF", icon: <FileText size={14} aria-hidden="true" /> });
+    items.push({
+      href: links.pdf,
+      label: "PDF",
+      icon: <FileText size={14} aria-hidden="true" />,
+      primary: true,
+    });
   }
   if (links.slides) {
-    items.push({ href: links.slides, label: "Slides", icon: <Presentation size={14} aria-hidden="true" /> });
+    items.push({
+      href: links.slides,
+      label: "Slides",
+      icon: <Presentation size={14} aria-hidden="true" />,
+      primary: !links.pdf,
+    });
   }
   if (links.code) {
-    items.push({ href: links.code, label: "Code", icon: <Code size={14} aria-hidden="true" /> });
+    items.push({
+      href: links.code,
+      label: "Code",
+      icon: <Code size={14} aria-hidden="true" />,
+    });
   }
   if (links.dataset) {
-    items.push({ href: links.dataset, label: "Dataset", icon: <Database size={14} aria-hidden="true" /> });
+    items.push({
+      href: links.dataset,
+      label: "Dataset",
+      icon: <Database size={14} aria-hidden="true" />,
+    });
   }
   if (links.url) {
-    items.push({ href: links.url, label: "Link", icon: <ExternalLink size={14} aria-hidden="true" /> });
+    items.push({
+      href: links.url,
+      label: "Link",
+      icon: <ExternalLink size={14} aria-hidden="true" />,
+    });
   }
   return items;
 }
@@ -72,81 +121,119 @@ export function MaterialsSection({
   }
 
   return (
-    <section id="materials" className="mt-16 pt-12 border-t border-gray-200 scroll-mt-24">
-      <div className="mb-8">
-        <h2 className="text-3xl font-display font-bold text-gray-900 mb-2">
-          Academic Materials
-        </h2>
-        <p className="text-gray-600">
-          Lecture notes, slides, tutorials, and open datasets.
-        </p>
-      </div>
+    <section
+      id="materials"
+      className="mt-20 border-t border-outline-subtle pt-14 scroll-mt-28"
+    >
+      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="mb-2 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+            Open Resources
+          </p>
+          <h2 className="font-display text-3xl tracking-[-0.02em] text-stone-950">
+            Academic Materials
+          </h2>
+          <p className="mt-2 text-stone-600">
+            Lecture notes, slides, tutorials, and open datasets.
+          </p>
+        </div>
 
-      {categories.length > 1 && (
-        <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filter academic materials">
-          <button
-            type="button"
-            onClick={() => setSelectedCategory("all")}
-            aria-pressed={selectedCategory === "all"}
-            className={`rounded-full px-3.5 py-1.5 font-sans text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-              selectedCategory === "all"
-                ? "bg-stone-900 text-white"
-                : "bg-stone-100 text-stone-700 hover:bg-stone-200"
-            }`}
+        {categories.length > 1 && (
+          <div
+            className="flex flex-wrap gap-2"
+            role="group"
+            aria-label="Filter academic materials"
           >
-            All ({materials.length})
-          </button>
-          {categories.map((category) => (
             <button
-              key={category}
               type="button"
-              onClick={() => setSelectedCategory(category)}
-              aria-pressed={selectedCategory === category}
-              className={`rounded-full px-3.5 py-1.5 font-sans text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                selectedCategory === category
-                  ? "bg-stone-900 text-white"
-                  : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+              onClick={() => setSelectedCategory("all")}
+              aria-pressed={selectedCategory === "all"}
+              className={`min-h-9 rounded-full border px-3.5 py-1.5 font-sans text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
+                selectedCategory === "all"
+                  ? "border-brand bg-brand text-white"
+                  : "border-outline-subtle bg-surface-card text-stone-700 hover:border-outline-strong hover:bg-surface-low"
               }`}
             >
-              {CATEGORY_LABELS[category]}
+              All ({materials.length})
             </button>
-          ))}
-        </div>
-      )}
+            {categories.map((category) => (
+              <button
+                key={category}
+                type="button"
+                onClick={() => setSelectedCategory(category)}
+                aria-pressed={selectedCategory === category}
+                className={`min-h-9 rounded-full border px-3.5 py-1.5 font-sans text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
+                  selectedCategory === category
+                    ? "border-brand bg-brand text-white"
+                    : "border-outline-subtle bg-surface-card text-stone-700 hover:border-outline-strong hover:bg-surface-low"
+                }`}
+              >
+                {CATEGORY_META[category].label}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
 
-      <div className="divide-y divide-gray-100">
+      <div className="grid gap-5 md:grid-cols-2">
         {filtered.map((material) => {
           const links = buildMaterialLinks(material);
+          const meta = CATEGORY_META[material.category];
           return (
-            <article key={material.id} className="py-6 first:pt-2 last:pb-0">
-              <div className="flex flex-wrap items-center gap-3 mb-2 text-xs font-mono text-gray-600">
-                <time dateTime={material.date}>{material.date}</time>
-                <span className="rounded-full bg-stone-100 px-2.5 py-0.5 font-sans font-medium text-stone-700">
-                  {CATEGORY_LABELS[material.category]}
-                </span>
+            <article
+              key={material.id}
+              className="flex flex-col justify-between rounded-2xl border border-outline-subtle bg-surface-card p-6 transition-all duration-200 hover:border-outline-strong hover:shadow-[0_12px_30px_-22px_rgba(21,54,53,0.4)]"
+            >
+              <div>
+                <div className="mb-4 flex items-center justify-between gap-3">
+                  <div className="inline-flex items-center gap-2.5">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand-container/80 text-on-brand-container">
+                      {meta.icon}
+                    </span>
+                    <span className="font-sans text-xs font-medium text-on-brand-container">
+                      {meta.label}
+                    </span>
+                  </div>
+                  <time
+                    dateTime={material.date}
+                    className="font-mono text-xs text-stone-500"
+                  >
+                    {material.date}
+                  </time>
+                </div>
+
+                <h3 className="font-display text-[1.4rem] leading-snug tracking-[-0.015em] text-stone-950">
+                  {material.title}
+                </h3>
+
                 {material.venue && (
-                  <span className="font-sans text-stone-600 italic">
+                  <p className="mt-1.5 font-sans text-xs italic text-stone-500">
                     {material.venue}
-                  </span>
+                  </p>
+                )}
+
+                <p className="mt-3 text-[0.95rem] leading-relaxed text-stone-600">
+                  {material.description}
+                </p>
+
+                {material.tags && material.tags.length > 0 && (
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {material.tags.map((tag) => (
+                      <Tag key={tag}>{tag}</Tag>
+                    ))}
+                  </div>
                 )}
               </div>
-              <h3 className="text-xl font-display font-medium text-gray-900 mb-2 leading-tight">
-                {material.title}
-              </h3>
-              <p className="text-gray-600 leading-relaxed mb-3">
-                {material.description}
-              </p>
-              {material.tags && material.tags.length > 0 && (
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {material.tags.map((tag) => (
-                    <Tag key={tag}>{tag}</Tag>
-                  ))}
-                </div>
-              )}
+
               {links.length > 0 && (
-                <div className="flex flex-wrap gap-3">
-                  {links.map(({ href, label, icon }) => (
-                    <ActionLink key={`${label}-${href}`} href={href} icon={icon}>
+                <div className="mt-5 flex flex-wrap gap-2 border-t border-outline-subtle/70 pt-4">
+                  {links.map(({ href, label, icon, primary }) => (
+                    <ActionLink
+                      key={`${label}-${href}`}
+                      href={href}
+                      icon={icon}
+                      variant={primary ? "primary" : "default"}
+                    >
                       <span>{label}</span>
                     </ActionLink>
                   ))}

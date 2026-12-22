@@ -16,16 +16,17 @@ export default async function ProjectsPage() {
   );
 
   return (
-    <main id="main-content" tabIndex={-1} className="distill-grid py-16">
-      <div />
-      <div className="px-6 lg:px-0">
-        <PageHeader
-          title="Projects"
-          description="Open-source software, research benchmarks, and academic tools."
-        />
-        <ProjectsCatalog projects={projects} />
-      </div>
-      <div />
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="mx-auto max-w-[1180px] px-5 py-14 sm:px-8 sm:py-16"
+    >
+      <PageHeader
+        eyebrow="Open Source & Research"
+        title="Projects"
+        description="Open-source software, research benchmarks, and academic tools."
+      />
+      <ProjectsCatalog projects={projects} />
     </main>
   );
 }
