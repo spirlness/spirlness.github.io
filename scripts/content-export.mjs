@@ -6,7 +6,6 @@ import { parsePostFrontmatter, parseProject } from "../src/lib/content-schemas.t
 import { readContentFile } from "../src/lib/content-files.ts";
 import { EMPTY_STATIC_PARAM } from "../src/lib/content-id.ts";
 import { parseSrcSet } from "../src/lib/media-srcset.ts";
-import { checkCmsExport } from "./strip-cms-from-export.mjs";
 
 const outDir = path.resolve("out");
 const clean = process.argv.includes("--clean");
@@ -16,7 +15,6 @@ const draftFolders = [];
 let draftCount = 0;
 const siteOrigin = new URL(siteProfile.url).origin;
 
-checkCmsExport(outDir, { clean });
 for (const file of metadataFiles) {
   if (!fs.statSync(path.join(outDir, file), { throwIfNoEntry: false })?.isFile()) {
     throw new Error(`Missing exported metadata file: /${file}`);
@@ -112,4 +110,4 @@ for (const prefix of ["blog", "blog/tag", "projects"]) {
     checkFolder(dir, (url) => fs.existsSync(path.join("public", url)), "Empty route placeholder");
   }
 }
-console.log(`[export] Verified ${pages.size} public pages, metadata files, CMS absence and ${draftCount} draft entries.`);
+console.log(`[export] Verified ${pages.size} public pages, metadata files and ${draftCount} draft entries.`);

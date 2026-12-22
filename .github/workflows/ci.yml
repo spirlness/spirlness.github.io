@@ -26,8 +26,6 @@ jobs:
         with:
           node-version: "22"
 
-      # npm's cache is content-addressed and npm ci still verifies the
-      # lockfile, so a restore-keys fallback cannot install wrong versions.
       - name: Restore npm cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
@@ -42,62 +40,11 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      - name: Type check application and tests
+      - name: Type check
         run: npm run typecheck
 
-      - name: Test with coverage
+      - name: Unit tests and content integrity
         run: npm run test:coverage
 
-      - name: Upload coverage report
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: coverage-${{ github.run_id }}
-          path: coverage/
-          if-no-files-found: ignore
-          retention-days: 14
-          overwrite: true
-
-  browser:
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-
-      - name: Setup Node
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
-        with:
-          node-version: "22"
-
-      - name: Restore npm cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
-        with:
-          path: ~/.npm
-          key: ${{ runner.os }}-npm-${{ hashFiles('package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-npm-
-
-      - name: Install dependencies, browsers, and build
-        run: bash scripts/build-with-playwright.sh
-
-      - name: Compare particle matrices and WebGL pixels
-        run: npm run benchmark:particles -- --browser
-
-      - name: Run page tests
-        env:
-          # The export above is already built; the web server only serves out/.
-          PW_SKIP_BUILD: "1"
-        run: npm run test:e2e
-
-      - name: Upload browser failure artifacts
-        if: failure()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: playwright-failure-${{ github.run_id }}
-          path: |
-            playwright-report/
-            test-results/
-          if-no-files-found: ignore
-          retention-days: 14
-          overwrite: true
+      - name: Build static export
+        run: npm run build

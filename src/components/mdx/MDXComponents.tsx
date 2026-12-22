@@ -3,8 +3,6 @@ import type { MDXComponents } from 'mdx/types';
 import { SideNote } from './SideNote';
 import { MathBlock } from './MathBlock';
 import { CodeBlock } from './CodeBlock';
-// 交互式组件经由 LazyInteractive 的客户端边界导入，本文件保持为服务端组件
-import { SimulationContainer, PhysicsDemo } from '../interactive/LazyInteractive';
 import { isSafeHref } from '@/lib/links';
 import { isSafeSrcSet, isSafeMediaUrl } from '@/lib/media-srcset';
 import { SmartLink } from '@/components/ui/SmartLink';
@@ -70,10 +68,6 @@ export const mdxComponents: MDXComponents = {
   // 基础组件
   SideNote,
   MathBlock,
-
-  // 交互式组件
-  SimulationContainer,
-  PhysicsDemo,
 
   a: ({ className, href, children, ...props }) => {
     if (!isSafeHref(href)) {

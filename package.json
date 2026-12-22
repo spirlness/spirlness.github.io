@@ -1,34 +1,24 @@
 {
   "name": "spirlness.github.io",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "tsx scripts/content-export.mjs --clean",
     "start": "serve out",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit --project tsconfig.json",
     "content:check": "vitest run src/lib/__tests__/content-integrity.test.ts",
     "new-post": "node scripts/new-post.mjs",
+    "new-project": "node scripts/new-project.mjs",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
-    "test:e2e": "playwright test",
-    "benchmark:particles": "node scripts/benchmark-particles.mjs",
-    "cms": "node scripts/cms.mjs",
-    "cms:config": "tsx scripts/generate-sveltia-config.mjs",
-    "cms:sync": "node scripts/sync-sveltia-admin.mjs",
-    "cms:strip": "node scripts/strip-cms-from-export.mjs",
-    "media:variants": "node scripts/media-variants.mjs",
-    "validate:fast": "tsx scripts/validate-content-fast.mjs",
-    "prebuild": "node scripts/media-variants.mjs",
-    "postbuild": "tsx scripts/content-export.mjs --clean",
     "export:check": "tsx scripts/content-export.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.23",
-    "@react-three/drei": "^10.7.8",
-    "@react-three/fiber": "^9.6.0",
     "@retorquere/bibtex-parser": "^10.0.1",
     "@tailwindcss/typography": "^0.5.20",
     "gray-matter": "^4.0.3",
@@ -47,15 +37,11 @@
     "remark-mdx": "^3.1.1",
     "remark-parse": "^11.0.0",
     "shiki": "^4.4.3",
-    "three": "^0.184.0",
     "unified": "^11.0.5",
     "unist-util-visit": "^5.1.0",
     "zod": "^4.5.4"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.13.0",
-    "@playwright/test": "^1.62.1",
-    "@sveltia/cms": "^0.270.0",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^26",
     "@types/react": "^19",
@@ -65,11 +51,9 @@
     "eslint-config-next": "16.3.2",
     "parse5": "^7.3.0",
     "serve": "^14.2.6",
-    "sharp": "^0.35.5",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^5",
-    "vitest": "^4.1.11",
-    "yaml": "^2.9.1"
+    "vitest": "^4.1.11"
   }
 }

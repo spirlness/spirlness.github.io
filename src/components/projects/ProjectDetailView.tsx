@@ -1,6 +1,20 @@
 import type { ReactNode } from "react";
-import { Calendar, ExternalLink, Code, FileText, PlayCircle, ArrowLeft } from "lucide-react";
-import type { ProjectFrontmatter } from "@/lib/projects";
+import {
+  ArrowLeft,
+  BookOpen,
+  Calendar,
+  Code,
+  Database,
+  ExternalLink,
+  FileText,
+  PlayCircle,
+  Presentation,
+} from "lucide-react";
+import type {
+  ProjectCategory,
+  ProjectFrontmatter,
+  ProjectStatus,
+} from "@/lib/content-schemas";
 import { articleProse } from "@/components/mdx/MDXComponents";
 import { ActionLink } from "@/components/ui/ActionLink";
 import { SmartLink } from "@/components/ui/SmartLink";
@@ -18,37 +32,72 @@ interface ProjectActionLink {
   icon: ReactNode;
 }
 
+const CATEGORY_LABELS: Record<ProjectCategory, string> = {
+  "open-source": "Open Source",
+  research: "Research",
+  tool: "Tool",
+  dataset: "Dataset",
+};
+
+const STATUS_LABELS: Record<ProjectStatus, string> = {
+  active: "Active",
+  maintained: "Maintained",
+  archived: "Archived",
+  wip: "In Progress",
+};
+
 export function ProjectDetailView({
   project,
   content,
 }: ProjectDetailViewProps) {
   const actionLinks: ProjectActionLink[] = [
-    ...(project.links?.project
-      ? [{
-          href: project.links.project,
-          label: "Project Page",
-          icon: <ExternalLink className="w-4 h-4" />,
-        }]
-      : []),
     ...(project.links?.code
       ? [{
           href: project.links.code,
           label: "Code",
-          icon: <Code className="w-4 h-4" />,
+          icon: <Code className="w-4 h-4" aria-hidden="true" />,
         }]
       : []),
-    ...(project.links?.paper
+    ...(project.links?.docs
       ? [{
-          href: project.links.paper,
-          label: "Paper",
-          icon: <FileText className="w-4 h-4" />,
+          href: project.links.docs,
+          label: "Docs",
+          icon: <BookOpen className="w-4 h-4" aria-hidden="true" />,
         }]
       : []),
     ...(project.links?.demo
       ? [{
           href: project.links.demo,
           label: "Demo",
-          icon: <PlayCircle className="w-4 h-4" />,
+          icon: <PlayCircle className="w-4 h-4" aria-hidden="true" />,
+        }]
+      : []),
+    ...(project.links?.paper
+      ? [{
+          href: project.links.paper,
+          label: "Paper",
+          icon: <FileText className="w-4 h-4" aria-hidden="true" />,
+        }]
+      : []),
+    ...(project.links?.dataset
+      ? [{
+          href: project.links.dataset,
+          label: "Dataset",
+          icon: <Database className="w-4 h-4" aria-hidden="true" />,
+        }]
+      : []),
+    ...(project.links?.slides
+      ? [{
+          href: project.links.slides,
+          label: "Slides",
+          icon: <Presentation className="w-4 h-4" aria-hidden="true" />,
+        }]
+      : []),
+    ...(project.links?.project
+      ? [{
+          href: project.links.project,
+          label: "Project Page",
+          icon: <ExternalLink className="w-4 h-4" aria-hidden="true" />,
         }]
       : []),
   ];
@@ -65,9 +114,21 @@ export function ProjectDetailView({
             All Projects
           </SmartLink>
 
-          <div className="flex items-center gap-4 mb-6 text-sm text-gray-600 font-mono">
-            <Calendar className="w-4 h-4" aria-hidden="true" />
-            <time dateTime={project.date} className="whitespace-nowrap">{project.date}</time>
+          <div className="flex flex-wrap items-center gap-3 mb-6 text-sm text-gray-600 font-mono">
+            <span className="inline-flex items-center gap-2">
+              <Calendar className="w-4 h-4" aria-hidden="true" />
+              <time dateTime={project.date} className="whitespace-nowrap">{project.date}</time>
+            </span>
+            {project.category && (
+              <span className="rounded-full bg-stone-100 px-2.5 py-0.5 font-sans text-xs font-medium text-stone-700">
+                {CATEGORY_LABELS[project.category]}
+              </span>
+            )}
+            {project.status && (
+              <span className="rounded-full border border-stone-200 px-2.5 py-0.5 font-sans text-xs text-stone-600">
+                {STATUS_LABELS[project.status]}
+              </span>
+            )}
             {project.tags && project.tags.length > 0 && (
               <>
                 <span className="w-1 h-1 rounded-full bg-gray-200" />
@@ -114,15 +175,17 @@ export function ProjectDetailView({
           )}
         </div>
 
-        <footer className="max-w-3xl mx-auto px-6 lg:px-8 mt-16 pt-12 border-t border-gray-100">
-          <div className="flex flex-wrap gap-4">
-            {actionLinks.map(({ href, label, icon }) => (
-              <ActionLink key={href} href={href} icon={icon}>
-                {label}
-              </ActionLink>
-            ))}
-          </div>
-        </footer>
+        {actionLinks.length > 0 && (
+          <footer className="max-w-3xl mx-auto px-6 lg:px-8 mt-16 pt-12 border-t border-gray-100">
+            <div className="flex flex-wrap gap-4">
+              {actionLinks.map(({ href, label, icon }) => (
+                <ActionLink key={`${label}-${href}`} href={href} icon={icon}>
+                  {label}
+                </ActionLink>
+              ))}
+            </div>
+          </footer>
+        )}
       </article>
     </main>
   );

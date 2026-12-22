@@ -24,8 +24,9 @@ lang: zh
 |---|---|
 | `content/posts/*.mdx` | `/blog/<slug>/` |
 | `content/projects/*.json` + 可选同名 `.mdx` | `/projects/<id>/` |
+| `content/materials/*.json` | `/publications/` 学术资料区 |
 | `content/updates/*.json` | 首页时间线 |
-| `content/references.bib` | `/publications` 与文内引用 |
+| `content/references.bib` | `/publications/` 与文内引用 |
 
 文件名*就是* URL,这意味着 URL 空间在上架前就完成了校验:slug 必须匹配 `^[A-Za-z0-9-]+$`,项目 id 必须与文件名一致,失效的站内链接直接构建失败,而不是静默变成 404。
 
@@ -42,9 +43,7 @@ lang: zh
 
 引用键在构建时对真实的 `references.bib` 解析,因此 `/publications` 的文献列表与文内引用同出一源。未知的键会触发构建错误,而非渲染出一个占位符——死引用到不了生产环境。
 
-交互组件(轨道控制、仿真演示)注册在 MDX 组件映射里。读者点击开始后才加载 three.js 场景,移出视口、切到后台或选择暂停时停止绘制。BibTeX 弹窗依赖同样在点击时加载。
-
-元数据只读取文章或项目字段,不编译正文。生产环境中的同一进程会复用相同源文与选项的编译结果,并为每次读取返回独立的引用与目录数据;开发模式重新编译以显示编辑结果。
+BibTeX 弹窗依赖在点击时按需加载。元数据只读取文章或项目字段,不编译正文。生产环境中的同一进程会复用相同源文与选项的编译结果,并为每次读取返回独立的引用与目录数据;开发模式重新编译以显示编辑结果。
 
 ## 版式设计
 
@@ -52,15 +51,16 @@ lang: zh
 
 ## 验证
 
-每次提交 PR,CI 都会运行 lint、带覆盖率门槛的单元与内容校验,以及桌面和移动端的浏览器回归。向 `master` 推送时,部署流水线还会对导出产物做一轮核查——所有必需页面、每篇文章和每个项目的 `index.html`、sitemap、`robots.txt`、RSS 订阅、Open Graph 分享卡。任何一项缺失,部署都会在 GitHub Pages 收到任何东西之前中止。
+每次提交 PR,CI 都会运行 lint、TypeScript 类型检查、单元测试与内容完整性校验,以及静态构建导出检查。向 `master` 推送时,部署流水线还会对导出产物做一轮核查——所有必需页面、每篇文章和每个项目的 `index.html`、sitemap、`robots.txt`、RSS 订阅、Open Graph 分享卡。任何一项缺失,部署都会在 GitHub Pages 收到任何东西之前中止。
 
-## 发布一篇文章
+## 发布一篇文章或开源项目
 
-整个写作-发布闭环如今只剩两条命令:
+整个写作-发布闭环保持在轻量命令内:
 
 ```bash
 npm run new-post -- my-post-slug --title "我的文章"
-npm run lint && npm run test:coverage && npm run test:e2e
+npm run new-project -- my-open-source-tool --title "我的开源项目"
+npm run lint && npm run typecheck && npm test && npm run build
 ```
 
-前者在 `content/posts/` 下生成 MDX 骨架;后者运行本地质量检查,其中浏览器测试会先构建并启动静态导出。首次运行前需安装 Chromium(`npx playwright install chromium`)。合并到 `master` 后,通过部署检查的产物会发布到 GitHub Pages。
+前两条命令分别在 `content/posts/` 与 `content/projects/` 下生成标准骨架;最后一行完成代码规范、类型、内容完整性与静态导出校验。合并到 `master` 后,通过部署检查的产物会自动发布到 GitHub Pages。

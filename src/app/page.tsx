@@ -40,7 +40,9 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function Home() {
   const updates = getAllUpdates();
-  const projects = getAllProjects().slice(0, 3);
+  const projects = getAllProjects()
+    .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)))
+    .slice(0, 3);
   const publications = getAllPublications().slice(0, 3);
   const posts = getAllPostFrontmatter().slice(0, 3);
 
@@ -106,9 +108,11 @@ export default function Home() {
               {projects.map((project, index) => (
                 <article key={project.id} className="group min-w-0">
                   <SmartLink href={projectHref(project.id)} className="block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4">
-                    <div className="relative mb-5 aspect-[16/9] overflow-hidden rounded-xl bg-[#153635]">
-                      <ProjectMedia title={project.title} src={project.thumbnail} mediaType={project.mediaType} priority={index === 0} className="object-cover transition-transform duration-500 group-hover:scale-[1.025]" sizes="(max-width: 768px) calc(100vw - 40px), 530px" />
-                    </div>
+                    {project.thumbnail && (
+                      <div className="relative mb-5 aspect-[16/9] overflow-hidden rounded-xl bg-[#153635]">
+                        <ProjectMedia title={project.title} src={project.thumbnail} mediaType={project.mediaType} priority={index === 0} className="object-cover transition-transform duration-500 group-hover:scale-[1.025]" sizes="(max-width: 768px) calc(100vw - 40px), 530px" />
+                      </div>
+                    )}
                     <div className="mb-3 flex items-center justify-between gap-4 font-sans text-sm text-stone-500">
                       <span>{project.tags?.slice(0, 2).join(" / ")}</span>
                       <time dateTime={project.date}>{project.date}</time>

@@ -4,6 +4,7 @@ import matter from "gray-matter";
 import { siteProfile } from "@/content/site";
 import { getAllPublications } from "./bibtex";
 import { normalizeInternalHref } from "./links";
+import { getAllMaterials } from "./materials";
 import { getAllPostFrontmatter, getPostBySlug, postHref } from "./posts";
 import {
   getAllProjects,
@@ -142,11 +143,13 @@ export function assertTargetsResolvable(
 export async function checkContentIntegrity(): Promise<{
   posts: number;
   projects: number;
+  materials: number;
   updates: number;
   publications: number;
 }> {
   const posts = getAllPostFrontmatter();
   const projects = getAllProjects();
+  const materials = getAllMaterials();
   const updates = getAllUpdates();
   const publications = getAllPublications();
 
@@ -184,7 +187,7 @@ export async function checkContentIntegrity(): Promise<{
   for (const project of projects) {
     const origin = `project "${project.id}"`;
     const paths = project.draft === true ? knownPaths : publishedPaths;
-    const thumbnail = localAbsolute(project.thumbnail);
+    const thumbnail = project.thumbnail ? localAbsolute(project.thumbnail) : undefined;
     if (thumbnail) {
       assertAssetResolves(thumbnail, `${origin} thumbnail`);
     }
@@ -207,6 +210,15 @@ export async function checkContentIntegrity(): Promise<{
     await getProjectDetailById(project.id);
   }
 
+  for (const material of materials) {
+    const origin = `material "${material.id}"`;
+    const paths = material.draft === true ? knownPaths : publishedPaths;
+    for (const href of Object.values(material.links ?? {})) {
+      if (!href) continue;
+      assertLinkResolves(href, `${origin} links`, paths);
+    }
+  }
+
   const projectIds = new Set(projects.map((project) => project.id));
   for (const file of fs.readdirSync(projectDirectory)) {
     if (file.endsWith(".mdx") && !projectIds.has(file.replace(/\.mdx$/, ""))) {
@@ -220,6 +232,19 @@ export async function checkContentIntegrity(): Promise<{
       throw new Error(`Duplicate BibTeX key: ${publication.id}`);
     }
     publicationIds.add(publication.id);
+    for (const href of [
+      publication.url,
+      publication.pdf,
+      publication.code,
+      publication.slides,
+      publication.poster,
+      publication.dataset,
+      publication.video,
+      publication.notes,
+    ]) {
+      if (!href) continue;
+      assertLinkResolves(href, `publication "${publication.id}"`, publishedPaths);
+    }
   }
 
   for (const { href, origin } of publishedLinks) {
@@ -229,6 +254,7 @@ export async function checkContentIntegrity(): Promise<{
   return {
     posts: posts.length,
     projects: projects.length,
+    materials: materials.length,
     updates: updates.length,
     publications: publications.length,
   };

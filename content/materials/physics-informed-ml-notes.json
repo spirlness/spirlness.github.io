@@ -1,0 +1,13 @@
+{
+  "id": "physics-informed-ml-notes",
+  "title": "Symmetry & Conservation Laws in Scientific Machine Learning",
+  "description": "Introductory lecture notes and annotated reading list covering equivariant neural networks, Hamiltonian priors, and neural operators for PDEs.",
+  "category": "notes",
+  "date": "2024-09",
+  "venue": "Reading Group Notes",
+  "tags": ["Physics-Informed ML", "Symmetry", "Lecture Notes"],
+  "links": {
+    "code": "https://github.com/spirlness",
+    "url": "/blog/algorithmic-resilience/"
+  }
+}

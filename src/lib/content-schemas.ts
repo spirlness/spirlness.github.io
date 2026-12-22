@@ -82,20 +82,41 @@ export function parsePostFrontmatter(
   return { ...postFrontmatterSchema.parse(value), slug: cleanSlug };
 }
 
+export const projectCategories = [
+  "open-source",
+  "research",
+  "tool",
+  "dataset",
+] as const;
+
+export const projectStatuses = [
+  "active",
+  "maintained",
+  "archived",
+  "wip",
+] as const;
+
 export const projectSchema = z.object({
   id: slug,
   title: trimmedString,
   description: trimmedString,
   date: yearMonth,
   lastModified: calendarDate.optional(),
-  thumbnail: safeHref,
+  // Optional so code libraries / CLI repositories do not require a banner image.
+  thumbnail: safeHref.optional(),
   mediaType: z.enum(["image", "video"]).optional(),
+  category: z.enum(projectCategories).optional(),
+  status: z.enum(projectStatuses).optional(),
+  featured: z.boolean().optional(),
   links: z
     .object({
       project: safeHref.optional(),
       code: safeHref.optional(),
+      docs: safeHref.optional(),
       paper: safeHref.optional(),
       demo: safeHref.optional(),
+      dataset: safeHref.optional(),
+      slides: safeHref.optional(),
     })
     .optional(),
   // Display-only labels (pills, never routed): spaces and caps stay allowed,
@@ -106,6 +127,8 @@ export const projectSchema = z.object({
   draft: z.boolean().optional(),
 });
 
+export type ProjectCategory = (typeof projectCategories)[number];
+export type ProjectStatus = (typeof projectStatuses)[number];
 export type ProjectFrontmatter = z.infer<typeof projectSchema>;
 
 export function parseProject(
@@ -121,6 +144,52 @@ export function parseProject(
     );
   }
   return project;
+}
+
+export const materialCategories = [
+  "notes",
+  "slides",
+  "tutorial",
+  "dataset",
+  "other",
+] as const;
+
+export const materialSchema = z.object({
+  id: slug,
+  title: trimmedString,
+  description: trimmedString,
+  category: z.enum(materialCategories),
+  date: yearMonth,
+  venue: trimmedString.optional(),
+  tags: z.array(trimmedString).transform(uniqueTrimmedStrings).optional(),
+  links: z
+    .object({
+      pdf: safeHref.optional(),
+      slides: safeHref.optional(),
+      code: safeHref.optional(),
+      dataset: safeHref.optional(),
+      url: safeHref.optional(),
+    })
+    .optional(),
+  draft: z.boolean().optional(),
+});
+
+export type MaterialCategory = (typeof materialCategories)[number];
+export type MaterialFrontmatter = z.infer<typeof materialSchema>;
+
+export function parseMaterial(
+  value: unknown,
+  filenameId: string,
+  file = `${filenameId}.json`
+): MaterialFrontmatter {
+  const cleanId = assertSafeContentSlug(filenameId, "material id");
+  const material = materialSchema.parse(value);
+  if (material.id !== cleanId) {
+    throw new Error(
+      `Material id "${material.id}" must equal filename "${cleanId}" (file: ${file})`
+    );
+  }
+  return material;
 }
 
 export const updateIcons = [

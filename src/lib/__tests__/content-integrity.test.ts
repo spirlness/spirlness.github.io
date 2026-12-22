@@ -13,6 +13,7 @@ describe("checkContentIntegrity", () => {
 
     expect(summary.posts).toBeGreaterThan(0);
     expect(summary.projects).toBeGreaterThan(0);
+    expect(summary.materials).toBeGreaterThan(0);
     expect(summary.updates).toBeGreaterThan(0);
     expect(summary.publications).toBeGreaterThan(0);
   });

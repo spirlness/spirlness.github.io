@@ -15,6 +15,13 @@ export interface Publication {
   pdf?: string;
   code?: string;
   arxiv?: string;
+  doi?: string;
+  slides?: string;
+  poster?: string;
+  dataset?: string;
+  video?: string;
+  notes?: string;
+  abstract?: string;
   verification?: "unverified";
 }
 
@@ -81,6 +88,13 @@ export function parsePublications(bibContent: string): Publication[] {
       pdf: cleanField(fields.pdf),
       code: cleanField(fields.code),
       arxiv: cleanField(fields.arxiv),
+      doi: cleanField(fields.doi),
+      slides: cleanField(fields.slides),
+      poster: cleanField(fields.poster),
+      dataset: cleanField(fields.dataset),
+      video: cleanField(fields.video),
+      notes: cleanField(fields.notes),
+      abstract: cleanField(fields.abstract),
       ...(cleanField(fields.verification) === "unverified"
         ? { verification: "unverified" as const }
         : {}),
@@ -134,6 +148,7 @@ export function formatBibtex(pub: Publication): string {
   field("journal", pub.journal);
   field("booktitle", pub.booktitle);
   field("year", pub.year);
+  field("doi", pub.doi);
   field("url", pub.url);
   field("pdf", pub.pdf);
   field("code", pub.code);

@@ -4,7 +4,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { expect, it } from "vitest";
 
-it("checks the complete export and cleans CMS and draft artifacts only in clean mode", () => {
+it("checks the complete export and cleans draft artifacts only in clean mode", () => {
   const fixture = fs.mkdtempSync(path.join(os.tmpdir(), "draft-export-"));
   function write(file: string, data = "") {
     const target = path.join(fixture, file);
@@ -39,25 +39,16 @@ it("checks the complete export and cleans CMS and draft artifacts only in clean 
     }
 
     expectRejection("Draft attachment found");
-    write("out/admin/index.html");
-    expectRejection("CMS admin found in export");
-    expect(fs.existsSync(path.join(fixture, "out/admin/index.html"))).toBe(true);
     write("out/blog/__empty__/index.html");
     write("out/blog/__empty__/__next._tree.txt");
     const cleanup = check("--clean");
     expect(cleanup.status, cleanup.stderr).toBe(0);
-    expect(fs.existsSync(path.join(fixture, "out/admin"))).toBe(false);
     expect(fs.existsSync(path.join(fixture, "out/posts/wip/private.svg"))).toBe(false);
     expect(fs.existsSync(path.join(fixture, "out/posts/wip/shared file.webp"))).toBe(true);
     expect(fs.existsSync(path.join(fixture, "out/projects/wip/figure.svg"))).toBe(true);
     expect(fs.existsSync(path.join(fixture, "out/blog/__empty__"))).toBe(false);
-    write("out/blog/sveltia-guide/index.html");
-    write("out/blog/tag/sveltia/index.html");
-    write("out/posts/guide/sveltia-editor.webp");
     const verify = check();
     expect(verify.status, verify.stderr).toBe(0);
-    write("out/_next/static/Sveltia-CMS.js");
-    expectRejection("Sveltia asset found in export");
   } finally {
     fs.rmSync(fixture, { recursive: true, force: true });
   }
