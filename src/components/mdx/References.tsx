@@ -24,17 +24,17 @@ export function References({ references }: ReferencesProps) {
   }
 
   return (
-    <section className="not-prose mt-20 pt-10 border-t border-border">
-      <h2 className="text-2xl font-normal mb-8 font-display text-ink border-b border-border-subtle pb-2.5">
+    <section className="not-prose mt-20 pt-10 border-t border-outline-subtle">
+      <h2 className="text-2xl font-normal mb-8 font-display text-ink border-b border-outline-subtle/80 pb-2.5">
         References
       </h2>
-      <ol className="space-y-5">
+      <ol className="space-y-4">
         {references.map((pub, index) => {
           return (
             <li
               key={pub.id}
               id={`ref-${index + 1}`}
-              className="anchor-target flex gap-4 rounded-xl px-3 py-2 -mx-3 text-ink-secondary scroll-mt-28 transition-colors"
+              className="anchor-target flex gap-4 rounded-xl px-3 py-2.5 -mx-3 text-ink-secondary scroll-mt-28 transition-colors"
             >
               <span className="font-mono text-xs pt-1 text-accent flex-none">
                 [{index + 1}]
@@ -46,7 +46,7 @@ export function References({ references }: ReferencesProps) {
                 <p className="text-sm text-ink-muted italic mt-1">
                   {pub.authors} — {pub.journal || pub.booktitle} ({pub.year})
                 </p>
-                <div className="flex flex-wrap gap-4 mt-2">
+                <div className="flex flex-wrap gap-2 mt-2.5">
                   {getPublicationLinks(pub, ["pdf", "project", "code", "arxiv"]).map((link) => (
                     <ActionLink key={link.kind} href={link.href} icon={icons[link.kind]}>
                       {link.label}

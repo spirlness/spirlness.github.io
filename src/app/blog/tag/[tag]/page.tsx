@@ -53,9 +53,9 @@ export default async function TagPage({
       <main id="main-content" tabIndex={-1}>
         <SmartLink
           href="/blog/"
-          className="inline-flex items-center gap-2 text-sm font-sans font-medium text-ink-muted hover:text-accent transition-colors mb-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded"
+          className="mb-8 inline-flex min-h-9 items-center gap-2 rounded-full border border-outline-subtle bg-surface-card px-3.5 py-1.5 font-sans text-xs font-medium text-ink-secondary transition-colors hover:border-outline-strong hover:bg-surface-low hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
         >
-          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+          <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
           All Posts
         </SmartLink>
 
@@ -66,7 +66,7 @@ export default async function TagPage({
           variant="tag"
         />
 
-        <div className="space-y-10">
+        <div className="space-y-5">
           {posts.map((post) => (
             <PostCard
               key={post.slug}

@@ -4,13 +4,13 @@ import { SmartLink } from "@/components/ui/SmartLink";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-20 border-t border-border bg-surface/50 font-sans text-sm text-ink-muted">
+    <footer className="mt-20 border-t border-outline-subtle bg-surface-card/60 font-sans text-sm text-ink-muted">
       <div className="mx-auto max-w-[1180px] px-5 py-12 sm:px-8 sm:py-14">
         <div className="grid gap-10 md:grid-cols-[1.2fr_0.8fr_auto] md:items-start">
           <div>
             <SmartLink
               href="/"
-              className="font-display text-2xl leading-none text-ink transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-bg rounded-sm"
+              className="font-display text-2xl leading-none text-ink transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-surface rounded-sm"
             >
               <span className="capitalize">{siteProfile.navTitle.toLowerCase()}</span>
               <span className="text-accent">.</span>
@@ -74,7 +74,7 @@ export function SiteFooter() {
             <a
               href="#top"
               aria-label="Back to top"
-              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-4 py-2 text-xs font-medium text-ink-secondary transition-colors hover:border-accent-border hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+              className="inline-flex items-center gap-1.5 rounded-full border border-outline-subtle bg-surface-card px-4 py-2 text-xs font-medium text-ink-secondary transition-colors hover:border-outline-strong hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
             >
               <ArrowUp className="size-3.5" aria-hidden="true" />
               <span>Top</span>

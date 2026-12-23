@@ -29,6 +29,7 @@ export default async function BlogPage() {
       <div />
       <main id="main-content" tabIndex={-1}>
         <PageHeader
+          eyebrow="Writing & Notes"
           title="Blog"
           description="Thoughts on physics, computing, and everything in between."
         />

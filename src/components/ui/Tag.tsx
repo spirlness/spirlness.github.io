@@ -14,13 +14,13 @@ export function Tag({
     variant === "muted"
       ? "text-xs font-mono text-ink-muted"
       : variant === "filter"
-        ? "text-xs font-mono px-2.5 py-0.5 rounded-full bg-surface-muted text-ink-secondary border border-transparent hover:border-accent-border hover:bg-accent-soft"
-        : "text-xs font-sans font-medium text-accent bg-accent-soft px-2.5 py-1 rounded-full";
+        ? "inline-flex items-center rounded-full border border-outline-subtle bg-surface-low px-3 py-1 font-sans text-xs font-medium text-ink-secondary hover:border-accent-border hover:bg-accent-container hover:text-accent"
+        : "inline-flex items-center rounded-full border border-outline-subtle/80 bg-surface-low px-2.5 py-0.5 font-sans text-xs font-medium text-ink-secondary";
 
   return href ? (
     <SmartLink
       href={href}
-      className={`${className} hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-bg`}
+      className={`${className} transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-surface`}
     >
       {children}
     </SmartLink>

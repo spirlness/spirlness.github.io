@@ -51,8 +51,8 @@ function NavbarContent({ navTitle, navLinks, pathname }: NavbarProps & { pathnam
       aria-label="Primary"
       className={`sticky top-0 z-40 border-b font-sans backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-200 ${
         scrolled
-          ? "border-border bg-[var(--nav-bg)] shadow-[0_6px_24px_-16px_rgba(21,54,53,0.22)]"
-          : "border-border/75 bg-[var(--nav-bg)]"
+          ? "border-outline-subtle bg-[var(--nav-bg)] shadow-[0_6px_24px_-16px_rgba(21,54,53,0.22)]"
+          : "border-outline-subtle/80 bg-[var(--nav-bg)]"
       }`}
       onKeyDown={(event) => {
         if (event.key === "Escape" && menuOpen) closeMenu(true);
@@ -63,7 +63,7 @@ function NavbarContent({ navTitle, navLinks, pathname }: NavbarProps & { pathnam
           <SmartLink
             href="/"
             onClick={() => closeMenu()}
-            className="font-display text-[1.75rem] leading-none text-ink transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-bg rounded-sm"
+            className="font-display text-[1.75rem] leading-none text-ink transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-surface rounded-sm"
           >
             <span className="capitalize">{navTitle.toLowerCase()}</span>
             <span className="text-accent">.</span>
@@ -74,7 +74,7 @@ function NavbarContent({ navTitle, navLinks, pathname }: NavbarProps & { pathnam
               type="button"
               onClick={openSearch}
               aria-label="Search site"
-              className="flex size-10 items-center justify-center rounded-full text-ink-secondary transition-colors hover:bg-surface-muted hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="flex size-10 items-center justify-center rounded-full text-ink-secondary transition-colors hover:bg-surface-low hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <Search className="size-4" aria-hidden="true" />
             </button>
@@ -86,7 +86,7 @@ function NavbarContent({ navTitle, navLinks, pathname }: NavbarProps & { pathnam
               aria-controls="primary-navigation-links"
               aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
               onClick={() => setMenuOpen((open) => !open)}
-              className="-mr-1.5 flex size-10 items-center justify-center rounded-full text-ink-secondary transition-colors hover:bg-surface-muted hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="-mr-1.5 flex size-10 items-center justify-center rounded-full text-ink-secondary transition-colors hover:bg-surface-low hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               {menuOpen ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
             </button>
@@ -95,13 +95,13 @@ function NavbarContent({ navTitle, navLinks, pathname }: NavbarProps & { pathnam
 
         <div
           id="primary-navigation-links"
-          className={`grid transition-[grid-template-rows,opacity] duration-200 md:flex md:items-center md:gap-7 ${
+          className={`grid transition-[grid-template-rows,opacity] duration-200 md:flex md:items-center md:gap-5 ${
             menuOpen
-              ? "grid-rows-[1fr] opacity-100 visible pointer-events-auto border-t border-border-subtle py-3"
+              ? "grid-rows-[1fr] opacity-100 visible pointer-events-auto border-t border-outline-subtle py-3"
               : "grid-rows-[0fr] opacity-0 invisible pointer-events-none overflow-hidden md:visible md:pointer-events-auto md:overflow-visible md:opacity-100"
           }`}
         >
-          <div className="min-h-0 flex flex-col gap-1 md:flex-row md:items-center md:gap-7">
+          <div className="min-h-0 flex flex-col gap-1 md:flex-row md:items-center md:gap-2">
             {navLinks.map((link) => {
               const isActive = isCurrentPath(pathname, link.href);
               return (
@@ -111,33 +111,27 @@ function NavbarContent({ navTitle, navLinks, pathname }: NavbarProps & { pathnam
                   aria-label={link.label}
                   aria-current={isActive ? "page" : undefined}
                   onClick={() => closeMenu()}
-                  className={`group relative flex min-h-11 items-center rounded-md px-3 py-2 text-[0.9375rem] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:min-h-0 md:px-0 md:py-2.5 ${
+                  className={`group relative flex min-h-11 items-center rounded-full px-3.5 py-2 text-[0.9375rem] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:min-h-9 md:py-1.5 ${
                     isActive
-                      ? "bg-surface-muted text-accent md:bg-transparent"
-                      : "text-ink-secondary hover:bg-surface-muted/70 hover:text-ink md:hover:bg-transparent"
+                      ? "bg-brand-container text-on-brand-container"
+                      : "text-ink-secondary hover:bg-surface-low hover:text-ink"
                   }`}
                 >
                   <span className="capitalize">{link.label.toLowerCase()}</span>
-                  <span
-                    className={`absolute inset-x-3 bottom-1 h-[1.5px] bg-accent transition-transform duration-200 md:inset-x-0 md:bottom-0 ${
-                      isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
-                    }`}
-                    aria-hidden="true"
-                  />
                 </SmartLink>
               );
             })}
 
-            <div className="hidden md:flex items-center gap-2.5 pl-3 border-l border-border">
+            <div className="hidden md:flex items-center gap-2 pl-3 ml-1 border-l border-outline-subtle">
               <button
                 type="button"
                 onClick={openSearch}
                 aria-label="Search site (⌘K)"
-                className="inline-flex h-9 items-center gap-2 rounded-full border border-border bg-surface px-3 text-xs text-ink-muted transition-colors hover:border-accent-border hover:bg-surface-muted hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                className="inline-flex h-9 items-center gap-2 rounded-full border border-outline-subtle bg-surface-card px-3 text-xs text-ink-muted transition-colors hover:border-outline-strong hover:bg-surface-low hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
               >
                 <Search className="size-3.5" aria-hidden="true" />
                 <span>Search</span>
-                <kbd className="rounded bg-surface-muted px-1.5 py-0.5 font-mono text-[10px] text-ink-muted">
+                <kbd className="rounded bg-surface-low px-1.5 py-0.5 font-mono text-[10px] text-ink-muted">
                   ⌘K
                 </kbd>
               </button>

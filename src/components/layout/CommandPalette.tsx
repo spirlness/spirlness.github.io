@@ -173,14 +173,14 @@ export function CommandPalette({ items }: { items: SearchIndexItem[] }) {
             event.preventDefault();
             inputRef.current?.focus();
           }}
-          className="animate-palette-enter fixed left-1/2 top-[16vh] z-50 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-2xl border border-border bg-surface shadow-[0_28px_80px_-24px_rgba(12,18,17,0.45)] font-sans"
+          className="animate-palette-enter fixed left-1/2 top-[16vh] z-50 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-2xl border border-outline-subtle bg-surface-card shadow-[0_28px_80px_-24px_rgba(12,18,17,0.45)] font-sans"
         >
           <Dialog.Title className="sr-only">Search site content and commands</Dialog.Title>
           <Dialog.Description className="sr-only">
             Search articles, open-source projects, publications, academic materials, and quick actions.
           </Dialog.Description>
 
-          <div className="flex items-center gap-3 border-b border-border px-4 py-3.5">
+          <div className="flex items-center gap-3 border-b border-outline-subtle px-4 py-3.5">
             <Search className="size-4 shrink-0 text-ink-muted" aria-hidden="true" />
             <input
               ref={inputRef}
@@ -227,7 +227,7 @@ export function CommandPalette({ items }: { items: SearchIndexItem[] }) {
                   inputRef.current?.focus();
                 }}
                 aria-label="Clear search query"
-                className="rounded-md p-1 text-ink-muted hover:bg-surface-muted hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="rounded-md p-1 text-ink-muted hover:bg-surface-low hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <X className="size-4" aria-hidden="true" />
               </button>
@@ -236,7 +236,7 @@ export function CommandPalette({ items }: { items: SearchIndexItem[] }) {
               <button
                 type="button"
                 aria-label="Close search dialog"
-                className="hidden sm:inline-flex items-center rounded-md border border-border bg-surface-muted px-2 py-0.5 font-mono text-[11px] text-ink-muted hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="hidden sm:inline-flex items-center rounded-md border border-outline-subtle bg-surface-low px-2 py-0.5 font-mono text-[11px] text-ink-muted hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 Esc
               </button>
@@ -270,14 +270,14 @@ export function CommandPalette({ items }: { items: SearchIndexItem[] }) {
                     onMouseEnter={() => setSelectedIndex(idx)}
                     onClick={() => executeEntry(entry)}
                     className={`flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                      isSelected ? "bg-surface-muted text-ink" : "text-ink-secondary hover:bg-surface-muted/60"
+                      isSelected ? "bg-surface-low text-ink" : "text-ink-secondary hover:bg-surface-low/60"
                     }`}
                   >
                     <span
                       className={`mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg border transition-colors ${
                         isSelected
-                          ? "border-accent-border bg-accent-soft text-accent"
-                          : "border-border-subtle bg-bg text-ink-muted"
+                          ? "border-accent-border bg-accent-container text-accent"
+                          : "border-outline-subtle bg-surface text-ink-muted"
                       }`}
                     >
                       <KindIcon kind={kind} />
@@ -293,7 +293,7 @@ export function CommandPalette({ items }: { items: SearchIndexItem[] }) {
                               {meta}
                             </span>
                           )}
-                          <span className="rounded-full bg-bg px-2 py-0.5 text-[11px] font-medium text-ink-muted border border-border-subtle">
+                          <span className="rounded-full bg-surface px-2 py-0.5 text-[11px] font-medium text-ink-muted border border-outline-subtle">
                             {KIND_LABELS[kind]}
                           </span>
                         </div>
@@ -320,14 +320,14 @@ export function CommandPalette({ items }: { items: SearchIndexItem[] }) {
             )}
           </div>
 
-          <div className="flex items-center justify-between border-t border-border bg-bg/70 px-4 py-2.5 text-[11px] text-ink-muted">
+          <div className="flex items-center justify-between border-t border-outline-subtle bg-surface/80 px-4 py-2.5 text-[11px] text-ink-muted">
             <div className="flex items-center gap-3">
               <span className="inline-flex items-center gap-1">
-                <kbd className="rounded border border-border bg-surface px-1.5 py-0.5 font-mono text-[10px]">↑↓</kbd>
+                <kbd className="rounded border border-outline-subtle bg-surface-card px-1.5 py-0.5 font-mono text-[10px]">↑↓</kbd>
                 <span>Navigate</span>
               </span>
               <span className="inline-flex items-center gap-1">
-                <kbd className="rounded border border-border bg-surface px-1.5 py-0.5 font-mono text-[10px]">↵</kbd>
+                <kbd className="rounded border border-outline-subtle bg-surface-card px-1.5 py-0.5 font-mono text-[10px]">↵</kbd>
                 <span>Open</span>
               </span>
             </div>

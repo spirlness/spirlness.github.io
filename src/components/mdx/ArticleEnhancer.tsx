@@ -170,10 +170,10 @@ export function ArticleEnhancer({
             left: citation.left,
             width: `min(${POPOVER_MAX_WIDTH}px, calc(100vw - ${VIEWPORT_MARGIN * 2}px))`,
           }}
-          className="not-prose animate-popover-enter fixed z-50 rounded-xl border border-border bg-surface p-4 font-sans text-left shadow-[0_20px_50px_-20px_rgba(16,24,23,0.42)]"
+          className="not-prose animate-popover-enter fixed z-50 rounded-xl border border-outline-subtle bg-surface-card p-4 font-sans text-left shadow-[0_20px_50px_-20px_rgba(16,24,23,0.42)]"
         >
           <div className="mb-1.5 flex items-center justify-between gap-2">
-            <span className="rounded-full bg-accent-soft px-2 py-0.5 font-mono text-[11px] font-medium text-accent">
+            <span className="rounded-full bg-accent-container px-2 py-0.5 font-mono text-[11px] font-medium text-accent">
               [{citation.index}]
             </span>
             {citation.pub.year && (
@@ -193,7 +193,7 @@ export function ArticleEnhancer({
               {citation.pub.journal || citation.pub.booktitle}
             </p>
           )}
-          <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-border-subtle pt-2.5 text-xs font-medium">
+          <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-outline-subtle/70 pt-2.5 text-xs font-medium">
             <a
               href={`#ref-${citation.index}`}
               onClick={() => setCitation(null)}
@@ -228,7 +228,7 @@ export function ArticleEnhancer({
           <Dialog.Overlay className="animate-overlay-enter fixed inset-0 z-50 bg-[var(--overlay-scrim)] backdrop-blur-xs" />
           <Dialog.Content
             aria-modal="true"
-            className="animate-dialog-enter fixed left-1/2 top-1/2 z-50 flex max-h-[92dvh] w-[calc(100%-2rem)] max-w-5xl -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-3 rounded-2xl border border-border bg-surface p-4 shadow-2xl focus:outline-none sm:p-5"
+            className="animate-dialog-enter fixed left-1/2 top-1/2 z-50 flex max-h-[92dvh] w-[calc(100%-2rem)] max-w-5xl -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-3 rounded-2xl border border-outline-subtle bg-surface-card p-4 shadow-2xl focus:outline-none sm:p-5"
           >
             <Dialog.Title className="sr-only">
               {lightbox?.alt ?? "Image preview"}
@@ -244,7 +244,7 @@ export function ArticleEnhancer({
                 <button
                   type="button"
                   aria-label="Close image preview"
-                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-border bg-bg text-ink-secondary transition-colors hover:border-accent-border hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-outline-subtle bg-surface text-ink-secondary transition-colors hover:border-outline-strong hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <X className="size-4" aria-hidden="true" />
                 </button>

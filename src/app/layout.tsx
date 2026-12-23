@@ -39,7 +39,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="min-h-screen font-serif bg-bg text-ink flex flex-col">
+      <body className="flex min-h-screen flex-col font-serif bg-surface text-ink">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>

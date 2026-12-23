@@ -67,9 +67,9 @@ export function ReadingFloatingBar({ headings }: { headings: TocHeading[] }) {
       {tocOpen && headings.length > 0 && (
         <nav
           aria-label="Quick table of contents"
-          className="animate-popover-enter min-[1400px]:hidden max-h-[52dvh] w-68 max-w-[calc(100vw-2.5rem)] overflow-y-auto rounded-2xl border border-border bg-surface/95 p-4 shadow-[0_18px_48px_-18px_rgba(16,24,23,0.4)] backdrop-blur-md"
+          className="animate-popover-enter min-[1400px]:hidden max-h-[52dvh] w-68 max-w-[calc(100vw-2.5rem)] overflow-y-auto rounded-2xl border border-outline-subtle bg-surface-card/95 p-4 shadow-[0_18px_48px_-18px_rgba(16,24,23,0.4)] backdrop-blur-md"
         >
-          <div className="mb-2.5 flex items-center justify-between border-b border-border-subtle pb-2">
+          <div className="mb-2.5 flex items-center justify-between border-b border-outline-subtle/70 pb-2">
             <span className="text-[11px] font-semibold uppercase tracking-widest text-ink-muted">
               On this page
             </span>
@@ -80,12 +80,12 @@ export function ReadingFloatingBar({ headings }: { headings: TocHeading[] }) {
                 buttonRef.current?.focus();
               }}
               aria-label="Close quick table of contents"
-              className="rounded-md p-1 text-ink-muted hover:bg-surface-muted hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="rounded-md p-1 text-ink-muted hover:bg-surface-low hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <X className="size-3.5" aria-hidden="true" />
             </button>
           </div>
-          <ul className="space-y-1 border-l border-border-subtle">
+          <ul className="space-y-1 border-l border-outline-subtle/70">
             {headings.map((heading) => {
               const active = activeId === heading.id;
               return (
@@ -111,7 +111,7 @@ export function ReadingFloatingBar({ headings }: { headings: TocHeading[] }) {
         </nav>
       )}
 
-      <div className="flex items-center gap-2 rounded-full border border-border bg-surface/95 p-1.5 shadow-[0_12px_32px_-12px_rgba(16,24,23,0.3)] backdrop-blur-md">
+      <div className="flex items-center gap-2 rounded-full border border-outline-subtle bg-surface-card/95 p-1.5 shadow-[0_12px_32px_-12px_rgba(16,24,23,0.3)] backdrop-blur-md">
         {headings.length > 0 && (
           <button
             ref={buttonRef}
@@ -119,7 +119,7 @@ export function ReadingFloatingBar({ headings }: { headings: TocHeading[] }) {
             onClick={() => setTocOpen((open) => !open)}
             aria-expanded={tocOpen}
             aria-label={tocOpen ? "Hide quick contents" : "Open quick contents"}
-            className="min-[1400px]:hidden inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-medium text-ink-secondary transition-colors hover:bg-surface-muted hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="min-[1400px]:hidden inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-medium text-ink-secondary transition-colors hover:bg-surface-low hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <List className="size-3.5" aria-hidden="true" />
             <span>Contents</span>
@@ -130,7 +130,7 @@ export function ReadingFloatingBar({ headings }: { headings: TocHeading[] }) {
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Back to top"
           title="Back to top"
-          className="inline-flex size-9 items-center justify-center rounded-full text-ink-secondary transition-colors hover:bg-surface-muted hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="inline-flex size-9 items-center justify-center rounded-full text-ink-secondary transition-colors hover:bg-surface-low hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <ArrowUp className="size-4" aria-hidden="true" />
         </button>

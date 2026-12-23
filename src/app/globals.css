@@ -3,20 +3,31 @@
 
 :root {
   --bg: #faf9f6;
-  --surface: #ffffff;
-  --surface-muted: #f2efe9;
-  --surface-hover: #e9e4db;
+  --surface: #faf9f6;
+  --surface-card: #ffffff;
+  --surface-low: #f3f1eb;
+  --surface-tonal: #ebe8df;
+  --surface-muted: #f3f1eb;
+  --surface-hover: #ebe8df;
+  --outline-subtle: #e2dfd7;
+  --outline-strong: #c8c3b8;
+  --border: #e2dfd7;
+  --border-subtle: #ece9e1;
   --ink: #1c1917;
   --ink-secondary: #524d47;
   --ink-muted: #6c655d;
-  --border: #e5e1d8;
-  --border-subtle: #efece4;
-  --accent: #a84227;
-  --accent-hover: #89321b;
-  --accent-soft: #f9ede7;
-  --accent-border: #e6c3b3;
+  --brand: #153635;
+  --brand-hover: #1f4b49;
+  --brand-container: #e6efec;
+  --on-brand-container: #12302f;
   --brand-pine: #153635;
-  --brand-pine-hover: #1e4b49;
+  --brand-pine-hover: #1f4b49;
+  --accent: #a84227;
+  --accent-hover: #8d3520;
+  --accent-container: #f8ebe6;
+  --on-accent-container: #7c2d18;
+  --accent-soft: #f8ebe6;
+  --accent-border: #e6c3b3;
   --nav-bg: rgba(250, 249, 246, 0.88);
   --code-inline-bg: #f1ede6;
   --code-inline-ink: #8f351e;
@@ -33,20 +44,31 @@
 
 [data-theme="dark"] {
   --bg: #111615;
-  --surface: #18201e;
-  --surface-muted: #202a27;
-  --surface-hover: #293632;
+  --surface: #111615;
+  --surface-card: #18201e;
+  --surface-low: #1f2926;
+  --surface-tonal: #283531;
+  --surface-muted: #1f2926;
+  --surface-hover: #283531;
+  --outline-subtle: #2b3734;
+  --outline-strong: #3d4f4a;
+  --border: #2b3734;
+  --border-subtle: #202a27;
   --ink: #ede9e1;
   --ink-secondary: #bfb8ac;
   --ink-muted: #938c81;
-  --border: #2b3734;
-  --border-subtle: #202a27;
-  --accent: #e0835f;
-  --accent-hover: #eca083;
-  --accent-soft: rgba(224, 131, 95, 0.14);
-  --accent-border: rgba(224, 131, 95, 0.34);
+  --brand: #1d4a48;
+  --brand-hover: #265f5c;
+  --brand-container: rgba(45, 112, 107, 0.24);
+  --on-brand-container: #a8d9d2;
   --brand-pine: #1d4a48;
   --brand-pine-hover: #265f5c;
+  --accent: #e0835f;
+  --accent-hover: #eca083;
+  --accent-container: rgba(224, 131, 95, 0.16);
+  --on-accent-container: #f3b69e;
+  --accent-soft: rgba(224, 131, 95, 0.16);
+  --accent-border: rgba(224, 131, 95, 0.36);
   --nav-bg: rgba(17, 22, 21, 0.86);
   --code-inline-bg: #222c29;
   --code-inline-ink: #ebb097;
@@ -64,22 +86,34 @@
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-surface-card: var(--surface-card);
+  --color-surface-low: var(--surface-low);
+  --color-surface-tonal: var(--surface-tonal);
   --color-surface-muted: var(--surface-muted);
   --color-surface-hover: var(--surface-hover);
+  --color-outline-subtle: var(--outline-subtle);
+  --color-outline-strong: var(--outline-strong);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
   --color-ink: var(--ink);
   --color-ink-secondary: var(--ink-secondary);
   --color-ink-muted: var(--ink-muted);
-  --color-border: var(--border);
-  --color-border-subtle: var(--border-subtle);
-  --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-accent-soft: var(--accent-soft);
-  --color-accent-border: var(--accent-border);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-container: var(--brand-container);
+  --color-on-brand-container: var(--on-brand-container);
   --color-pine: var(--brand-pine);
   --color-pine-hover: var(--brand-pine-hover);
-  --font-serif: var(--font-source-serif), "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", Georgia, serif;
-  --font-display: var(--font-dm-display), "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", Georgia, serif;
-  --font-sans: var(--font-ibm-sans), "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-container: var(--accent-container);
+  --color-on-accent-container: var(--on-accent-container);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-border: var(--accent-border);
+
+  --font-serif: var(--font-source-serif), "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-display: var(--font-dm-display), "Noto Serif SC", "Songti SC", Georgia, serif;
+  --font-sans: var(--font-ibm-sans), "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
   --font-mono: var(--font-ibm-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -89,7 +123,7 @@
 html,
 :root {
   scroll-padding-top: 9rem;
-  background-color: var(--bg);
+  background-color: var(--surface);
   color: var(--ink);
 }
 
@@ -101,7 +135,7 @@ html,
 }
 
 body {
-  background-color: var(--bg);
+  background-color: var(--surface);
   color: var(--ink);
   font-feature-settings: "kern" 1, "liga" 1;
   transition: background-color 180ms ease, color 180ms ease;
@@ -124,8 +158,8 @@ body {
 }
 
 ::selection {
-  background-color: var(--accent-soft);
-  color: var(--ink);
+  background-color: var(--accent-container);
+  color: var(--on-accent-container);
 }
 
 .distill-grid {
@@ -143,11 +177,11 @@ body {
   --tw-prose-bold: var(--ink);
   --tw-prose-counters: var(--ink-muted);
   --tw-prose-bullets: var(--accent-border);
-  --tw-prose-hr: var(--border-subtle);
+  --tw-prose-hr: var(--outline-subtle);
   --tw-prose-quotes: var(--ink-secondary);
   --tw-prose-quote-borders: var(--accent-border);
   --tw-prose-captions: var(--ink-muted);
-  --tw-prose-th-borders: var(--border);
+  --tw-prose-th-borders: var(--outline-subtle);
   --tw-prose-td-borders: var(--border-subtle);
 }
 
@@ -166,7 +200,7 @@ article[lang="zh"] .prose {
 .prose :where(thead th) {
   color: var(--ink);
   font-weight: 600;
-  background-color: var(--surface-muted);
+  background-color: var(--surface-low);
   padding: 0.65rem 0.85rem;
 }
 
@@ -210,13 +244,14 @@ article[lang="zh"] .prose {
   top: 1rem;
   z-index: 100;
   transform: translateY(-6rem);
-  background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--border);
+  background: var(--surface-card);
+  border: 1px solid var(--outline-subtle);
   padding: 0.5rem 1rem;
-  border-radius: 0.375rem;
+  border-radius: 9999px;
+  font-family: var(--font-sans);
   font-size: 0.875rem;
   font-weight: 500;
+  color: var(--ink);
 }
 
 .skip-link:focus-visible {
@@ -234,10 +269,10 @@ article[lang="zh"] .prose {
 
 @keyframes target-flash {
   0% {
-    background-color: var(--accent-soft);
+    background-color: var(--accent-container);
   }
   70% {
-    background-color: var(--accent-soft);
+    background-color: var(--accent-container);
   }
   100% {
     background-color: transparent;

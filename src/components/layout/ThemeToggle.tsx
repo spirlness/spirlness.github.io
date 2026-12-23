@@ -52,7 +52,7 @@ export function ThemeToggle() {
       onClick={() => toggleTheme()}
       aria-label={label}
       title={label}
-      className="inline-flex size-9 items-center justify-center rounded-full border border-border bg-surface text-ink-secondary transition-colors hover:border-accent-border hover:bg-surface-muted hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+      className="inline-flex size-9 items-center justify-center rounded-full border border-outline-subtle bg-surface-card text-ink-secondary transition-colors hover:border-outline-strong hover:bg-surface-low hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
     >
       <Sun className="theme-icon-sun size-4" aria-hidden="true" />
       <Moon className="theme-icon-moon size-4" aria-hidden="true" />

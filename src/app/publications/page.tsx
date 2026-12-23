@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
-import {
-  formatBibtex,
-  getAllPublications,
-} from "@/lib/bibtex";
+import { formatBibtex, getAllPublications } from "@/lib/bibtex";
 import { getAllMaterials } from "@/lib/materials";
 import { siteProfile } from "@/content/site";
 import { isSafeHttpUrl } from "@/lib/links";
@@ -27,54 +24,67 @@ export default function PublicationsPage() {
   }));
 
   return (
-    <main id="main-content" tabIndex={-1} className="distill-grid py-14 sm:py-16">
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="mx-auto max-w-[1040px] px-5 py-14 sm:px-8 sm:py-16"
+    >
       <JsonLd
         data={{
           "@context": "https://schema.org",
-          "@graph": publications.map((pub) => ({
-            "@type": "ScholarlyArticle",
-            headline: pub.title,
-            author: pub.authors
-              .split(" and ")
-              .map((name) => ({ "@type": "Person", name: name.trim() })),
-            ...(pub.year ? { datePublished: pub.year } : {}),
-            ...((pub.journal || pub.booktitle)
-              ? { isPartOf: { "@type": "Periodical", name: pub.journal || pub.booktitle } }
-              : {}),
-            ...(isSafeHttpUrl(pub.url) ? { url: pub.url } : {}),
-          })),
+          "@type": "ItemList",
+          name: "Publications",
+          itemListElement: publications
+            .filter((pub) => pub.verification !== "unverified")
+            .map((pub, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              item: {
+                "@type": "ScholarlyArticle",
+                headline: pub.title,
+                ...(isSafeHttpUrl(pub.url) ? { url: pub.url } : {}),
+                ...(pub.year ? { datePublished: String(pub.year) } : {}),
+                ...(pub.journal || pub.booktitle
+                  ? { publisher: pub.journal || pub.booktitle }
+                  : {}),
+                author: pub.authors.split(" and ").map((name) => ({
+                  "@type": "Person",
+                  name: name.replace(/[{}]/g, "").trim(),
+                })),
+              },
+            })),
         }}
       />
-      <div className="col-start-2 px-4 sm:px-6 lg:px-0">
-        <PageHeader
-          variant="compact"
-          title="Publications & Materials"
-          description={siteProfile.publicationsIntro}
-        />
 
-        {materials.length > 0 && (
-          <nav
-            aria-label="Page sections"
-            className="mb-10 flex flex-wrap gap-3 font-sans text-xs font-medium"
+      <PageHeader
+        eyebrow="Research Output"
+        variant="compact"
+        title="Publications & Materials"
+        description={siteProfile.publicationsIntro}
+      />
+
+      {materials.length > 0 && (
+        <nav
+          aria-label="Page sections"
+          className="mb-12 inline-flex flex-wrap items-center gap-1.5 rounded-full border border-outline-subtle bg-surface-low p-1.5 font-sans text-xs font-medium"
+        >
+          <a
+            href="#publications"
+            className="inline-flex min-h-9 items-center rounded-full bg-surface-card px-4 py-1.5 text-ink shadow-[0_1px_2px_rgba(0,0,0,0.08)] transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
-            <a
-              href="#publications"
-              className="rounded-full border border-border bg-surface px-3.5 py-1.5 text-ink-secondary transition-colors hover:border-accent-border hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            >
-              Publications ({publications.length})
-            </a>
-            <a
-              href="#materials"
-              className="rounded-full border border-border bg-surface px-3.5 py-1.5 text-ink-secondary transition-colors hover:border-accent-border hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            >
-              Academic Materials ({materials.length})
-            </a>
-          </nav>
-        )}
+            Publications ({publications.length})
+          </a>
+          <a
+            href="#materials"
+            className="inline-flex min-h-9 items-center rounded-full px-4 py-1.5 text-ink-secondary transition-colors hover:bg-surface-card/70 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            Academic Materials ({materials.length})
+          </a>
+        </nav>
+      )}
 
-        <PublicationsExplorer entries={entries} />
-        <MaterialsSection materials={materials} />
-      </div>
+      <PublicationsExplorer entries={entries} />
+      <MaterialsSection materials={materials} />
     </main>
   );
 }

@@ -27,7 +27,7 @@ export const MathBlock: React.FC<MathBlockProps> = ({ equation, id, label }) => 
 
   return (
     <div
-      className="group/math my-8 relative rounded-xl border border-transparent px-3 py-2 transition-colors hover:border-border-subtle hover:bg-surface/60"
+      className="group/math my-8 relative rounded-xl border border-transparent px-3 py-2 transition-colors hover:border-outline-subtle hover:bg-surface-card/70"
       id={id}
     >
       <div className="absolute right-2 top-1.5 z-10">
@@ -38,7 +38,7 @@ export const MathBlock: React.FC<MathBlockProps> = ({ equation, id, label }) => 
         className="overflow-x-auto overflow-y-hidden py-2 pr-10"
       />
       {label && (
-        <div className="absolute right-3 top-1/2 -translate-y-1/2 rounded bg-bg/85 px-1.5 font-mono text-xs text-ink-muted">
+        <div className="absolute right-3 top-1/2 -translate-y-1/2 rounded bg-surface/85 px-1.5 font-mono text-xs text-ink-muted">
           ({label})
         </div>
       )}

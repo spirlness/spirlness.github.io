@@ -30,6 +30,7 @@ interface ProjectActionLink {
   href: string;
   label: string;
   icon: ReactNode;
+  primary?: boolean;
 }
 
 export function ProjectDetailView({
@@ -42,6 +43,7 @@ export function ProjectDetailView({
           href: project.links.code,
           label: "Code",
           icon: <Code className="w-4 h-4" aria-hidden="true" />,
+          primary: true,
         }]
       : []),
     ...(project.links?.docs
@@ -91,69 +93,64 @@ export function ProjectDetailView({
   return (
     <main id="main-content" tabIndex={-1} className="py-10 sm:py-16">
       <article>
-        <header className="max-w-4xl mx-auto px-5 sm:px-8 mb-12">
+        <header className="mx-auto max-w-4xl px-5 sm:px-8 mb-12">
           <SmartLink
             href="/projects/"
-            className="inline-flex items-center gap-2 text-sm font-sans font-medium text-ink-muted hover:text-accent transition-colors mb-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded"
+            className="mb-8 inline-flex min-h-9 items-center gap-2 rounded-full border border-outline-subtle bg-surface-card px-3.5 py-1.5 font-sans text-xs font-medium text-ink-secondary transition-colors hover:border-outline-strong hover:bg-surface-low hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
           >
-            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
             All Projects
           </SmartLink>
 
-          <div className="flex flex-wrap items-center gap-2.5 mb-5 text-xs text-ink-muted font-mono">
+          <div className="mb-5 flex flex-wrap items-center gap-2.5 font-mono text-xs text-ink-muted">
             <span className="inline-flex items-center gap-1.5">
-              <Calendar className="w-4 h-4" aria-hidden="true" />
-              <time dateTime={project.date} className="whitespace-nowrap">{project.date}</time>
+              <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
+              <time dateTime={project.date} className="whitespace-nowrap">
+                {project.date}
+              </time>
             </span>
             {project.category && (
-              <span className="rounded-full bg-surface-muted px-2.5 py-0.5 font-sans text-xs font-medium text-ink-secondary">
+              <span className="rounded-full bg-brand-container px-2.5 py-0.5 font-sans text-xs font-medium text-on-brand-container">
                 {PROJECT_CATEGORY_LABELS[project.category]}
               </span>
             )}
             {project.status && <ProjectStatusBadge status={project.status} />}
             {project.tags && project.tags.length > 0 && (
-              <>
-                <span className="size-1 rounded-full bg-border" aria-hidden="true" />
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <Tag key={tag}>{tag}</Tag>
-                  ))}
-                </div>
-              </>
+              <div className="flex flex-wrap gap-1.5">
+                {project.tags.map((tag) => (
+                  <Tag key={tag}>{tag}</Tag>
+                ))}
+              </div>
             )}
           </div>
 
-          <h1 className="font-display font-normal tracking-[-0.025em] leading-[1.08] text-4xl md:text-5xl text-ink mb-5">
+          <h1 className="font-display text-4xl leading-[1.08] tracking-[-0.025em] text-ink md:text-5xl mb-5">
             {project.title}
           </h1>
 
-          <p className="text-lg sm:text-xl text-ink-secondary leading-relaxed">
+          <p className="text-lg sm:text-xl text-ink-secondary leading-relaxed max-w-3xl">
             {project.description}
           </p>
 
           {actionLinks.length > 0 && (
-            <div className="mt-8 flex flex-wrap items-center gap-3 font-sans">
-              {actionLinks.map(({ href, label, icon }, index) => (
-                <SmartLink
-                  key={`header-${label}-${href}`}
+            <div className="mt-7 flex flex-wrap gap-2.5">
+              {actionLinks.map(({ href, label, icon, primary }) => (
+                <ActionLink
+                  key={`top-${label}-${href}`}
                   href={href}
-                  className={
-                    index === 0
-                      ? "inline-flex min-h-11 items-center gap-2 rounded-full bg-pine px-5 text-sm font-medium text-white transition-colors hover:bg-pine-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
-                      : "inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-surface px-5 text-sm font-medium text-ink transition-colors hover:border-accent-border hover:bg-surface-muted hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
-                  }
+                  icon={icon}
+                  variant={primary ? "primary" : "default"}
                 >
-                  {icon}
-                  <span>{label}</span>
-                </SmartLink>
+                  {label}
+                </ActionLink>
               ))}
             </div>
           )}
         </header>
 
         {project.thumbnail && (
-          <div className="max-w-5xl mx-auto px-5 sm:px-8 mb-14">
-            <div className="relative aspect-video rounded-2xl overflow-hidden bg-[#153635] border border-border-subtle">
+          <div className="mx-auto max-w-5xl px-5 sm:px-8 mb-14">
+            <div className="relative aspect-video overflow-hidden rounded-2xl border border-outline-subtle bg-[#153635]">
               <ProjectMedia
                 title={project.title}
                 src={project.thumbnail}
@@ -166,7 +163,7 @@ export function ProjectDetailView({
           </div>
         )}
 
-        <div className="max-w-3xl mx-auto px-5 sm:px-8">
+        <div className="mx-auto max-w-3xl px-5 sm:px-8">
           {content !== null && content !== undefined ? (
             <div className={articleProse}>{content}</div>
           ) : (
@@ -177,10 +174,18 @@ export function ProjectDetailView({
         </div>
 
         {actionLinks.length > 0 && (
-          <footer className="max-w-3xl mx-auto px-5 sm:px-8 mt-16 pt-10 border-t border-border">
-            <div className="flex flex-wrap gap-4">
-              {actionLinks.map(({ href, label, icon }) => (
-                <ActionLink key={`footer-${label}-${href}`} href={href} icon={icon}>
+          <footer className="mx-auto max-w-3xl px-5 sm:px-8 mt-14 pt-10 border-t border-outline-subtle">
+            <p className="mb-4 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
+              Resources
+            </p>
+            <div className="flex flex-wrap gap-2.5">
+              {actionLinks.map(({ href, label, icon, primary }) => (
+                <ActionLink
+                  key={`${label}-${href}`}
+                  href={href}
+                  icon={icon}
+                  variant={primary ? "primary" : "default"}
+                >
                   {label}
                 </ActionLink>
               ))}

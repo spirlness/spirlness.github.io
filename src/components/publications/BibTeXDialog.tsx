@@ -21,19 +21,19 @@ export default function BibTeXDialog({ bibtex, onClose, restoreFocus }: BibTeXDi
         <Dialog.Content
           aria-modal="true"
           onCloseAutoFocus={(event) => { event.preventDefault(); restoreFocus(); }}
-          className="animate-dialog-enter fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 bg-surface rounded-2xl border border-border p-6 shadow-[0_28px_70px_-24px_rgba(12,18,17,0.5)] grid grid-rows-[auto_minmax(0,1fr)_auto] max-h-[calc(100dvh-2rem)] font-sans"
+          className="animate-dialog-enter fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 bg-surface-card rounded-2xl border border-outline-subtle p-6 shadow-[0_28px_70px_-24px_rgba(12,18,17,0.5)] grid grid-rows-[auto_minmax(0,1fr)_auto] max-h-[calc(100dvh-2rem)] font-sans"
         >
           <Dialog.Description className="sr-only">
             Copy the BibTeX citation for this publication.
           </Dialog.Description>
           <div className="flex items-center justify-between mb-4">
-            <Dialog.Title className="font-display text-xl font-normal text-ink">
+            <Dialog.Title className="font-display text-xl text-ink">
               BibTeX Citation
             </Dialog.Title>
             <Dialog.Close asChild>
               <button
                 type="button"
-                className="inline-flex items-center justify-center min-h-11 min-w-11 rounded-full p-2 text-ink-muted hover:text-ink hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="inline-flex items-center justify-center min-h-11 min-w-11 rounded-full p-2 text-ink-muted hover:text-ink hover:bg-surface-low transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 aria-label="Close BibTeX dialog"
               >
                 <X size={18} aria-hidden="true" />
@@ -60,7 +60,7 @@ export default function BibTeXDialog({ bibtex, onClose, restoreFocus }: BibTeXDi
                   : "Copy BibTeX citation to clipboard"
               }
               title={copied ? "Copied!" : "Copy BibTeX to clipboard"}
-              className="inline-flex items-center gap-2 text-sm font-medium text-white bg-pine px-4 py-2.5 rounded-full hover:bg-pine-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+              className="inline-flex items-center gap-2 text-sm font-medium text-white bg-brand px-4 py-2.5 rounded-full hover:bg-brand-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card"
             >
               {copied ? (
                 <>

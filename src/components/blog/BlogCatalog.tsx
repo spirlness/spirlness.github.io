@@ -39,7 +39,7 @@ export function BlogCatalog({
 
   return (
     <div>
-      <div className="mb-12 space-y-4 border-b border-border pb-8 font-sans">
+      <div className="mb-10 rounded-2xl border border-outline-subtle bg-surface-card p-4 sm:p-5 space-y-4 font-sans">
         <div className="relative">
           <Search
             className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-muted"
@@ -51,14 +51,14 @@ export function BlogCatalog({
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Filter articles by title, summary, or tag…"
             aria-label="Filter blog articles"
-            className="w-full rounded-xl border border-border bg-surface py-2.5 pl-10 pr-10 text-sm text-ink placeholder:text-ink-muted transition-colors focus:border-accent-border focus:outline-none focus:ring-2 focus:ring-accent/30"
+            className="w-full rounded-xl border border-outline-subtle bg-surface py-2.5 pl-10 pr-10 text-sm text-ink placeholder:text-ink-muted transition-colors focus:border-accent-border focus:outline-none focus:ring-2 focus:ring-accent/30"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
               aria-label="Clear article filter"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-ink-muted hover:bg-surface-muted hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-ink-muted hover:bg-surface-low hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <X className="size-4" aria-hidden="true" />
             </button>
@@ -71,10 +71,10 @@ export function BlogCatalog({
               type="button"
               onClick={() => setSelectedTag(null)}
               aria-pressed={selectedTag === null}
-              className={`rounded-full px-3 py-1 font-sans text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+              className={`min-h-8 rounded-full border px-3.5 py-1 font-sans text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                 selectedTag === null
-                  ? "bg-pine text-white"
-                  : "bg-surface-muted text-ink-secondary hover:bg-surface-hover hover:text-ink"
+                  ? "border-brand bg-brand text-white"
+                  : "border-outline-subtle bg-surface-low text-ink-secondary hover:border-outline-strong hover:bg-surface-tonal"
               }`}
             >
               All ({items.length})
@@ -87,10 +87,10 @@ export function BlogCatalog({
                   type="button"
                   onClick={() => setSelectedTag((current) => (current === tag ? null : tag))}
                   aria-pressed={active}
-                  className={`rounded-full border px-3 py-1 font-mono text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                  className={`min-h-8 rounded-full border px-3 py-1 font-mono text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                     active
-                      ? "border-accent bg-accent-soft text-accent font-medium"
-                      : "border-border bg-surface text-ink-secondary hover:border-accent-border hover:text-accent"
+                      ? "border-accent/40 bg-accent-container text-accent font-medium"
+                      : "border-outline-subtle bg-surface text-ink-secondary hover:border-outline-strong hover:text-ink"
                   }`}
                 >
                   #{tag}
@@ -102,7 +102,7 @@ export function BlogCatalog({
         )}
 
         {(selectedTag || query.trim()) && (
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-ink-muted">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-outline-subtle/70 pt-3 text-xs text-ink-muted">
             <span>
               Showing {filtered.length} of {items.length}{" "}
               {items.length === 1 ? "article" : "articles"}
@@ -123,7 +123,7 @@ export function BlogCatalog({
                   setQuery("");
                   setSelectedTag(null);
                 }}
-                className="underline decoration-border underline-offset-4 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                className="underline decoration-outline-strong underline-offset-4 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
               >
                 Reset filters
               </button>
@@ -133,7 +133,7 @@ export function BlogCatalog({
       </div>
 
       {filtered.length > 0 ? (
-        <div className="space-y-10">
+        <div className="space-y-5">
           {filtered.map(({ post, href, readingMinutes }) => (
             <PostCard
               key={post.slug}
