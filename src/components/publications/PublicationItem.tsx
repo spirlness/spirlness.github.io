@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import {
   BookOpen,
+  ChevronDown,
   Code,
   Database,
   ExternalLink,
@@ -51,7 +52,7 @@ function HighlightAuthors({ authors }: { authors: string }) {
         return (
           <span key={index}>
             {isMe ? (
-              <strong className="text-orange-700 font-semibold">{author}</strong>
+              <strong className="text-accent font-semibold">{author}</strong>
             ) : (
               author
             )}
@@ -83,26 +84,42 @@ const icons: Record<PublicationLinkKind, ReactNode> = {
 
 export function PublicationItem({ pub, bibtex }: PublicationItemProps) {
   return (
-    <div className="py-6 border-b border-gray-100 last:border-0">
-      <h3 className="text-xl font-display font-medium text-gray-900 mb-2 leading-tight">
+    <article
+      id={`pub-${pub.id}`}
+      className="anchor-target scroll-mt-28 rounded-xl px-3 -mx-3 py-6 border-b border-border-subtle last:border-0 transition-colors"
+    >
+      <h3 className="text-[1.35rem] font-display font-normal text-ink mb-2 leading-snug">
         {pub.title}
       </h3>
-      <div className="text-gray-600 mb-2">
+      <div className="text-ink-secondary text-[0.95rem] mb-1.5">
         <HighlightAuthors authors={pub.authors} />
       </div>
-      <div className="text-gray-600 italic mb-4">
-        {pub.journal || pub.booktitle}
-        {pub.year ? `, ${pub.year}` : ""}
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-ink-muted italic mb-4">
+        <span>
+          {pub.journal || pub.booktitle}
+          {pub.year ? `, ${pub.year}` : ""}
+        </span>
+        {pub.verification === "unverified" && (
+          <span className="not-italic rounded-full border border-[var(--status-wip)]/30 bg-[var(--status-wip-bg)] px-2.5 py-0.5 font-sans text-xs text-[var(--status-wip)]">
+            Details pending verification
+          </span>
+        )}
       </div>
       {pub.abstract && (
-        <details className="mb-4 rounded-lg border border-stone-200 bg-stone-50/70 px-4 py-2.5 text-sm text-stone-700">
-          <summary className="cursor-pointer font-sans font-medium text-stone-800 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
-            Abstract
+        <details className="group/abstract mb-4 rounded-xl border border-border bg-surface/80 px-4 py-2.5 text-sm text-ink-secondary">
+          <summary className="flex cursor-pointer list-none items-center justify-between font-sans font-medium text-ink hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded [&::-webkit-details-marker]:hidden">
+            <span>Abstract</span>
+            <ChevronDown
+              className="size-4 text-ink-muted transition-transform duration-200 group-open/abstract:rotate-180"
+              aria-hidden="true"
+            />
           </summary>
-          <p className="mt-2 leading-relaxed">{pub.abstract}</p>
+          <p className="mt-2.5 border-t border-border-subtle pt-2.5 leading-relaxed">
+            {pub.abstract}
+          </p>
         </details>
       )}
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         {getPublicationLinks(pub).map((link) => (
           <ActionLink key={link.kind} href={link.href} icon={icons[link.kind]}>
             <span>{link.label}</span>
@@ -110,6 +127,6 @@ export function PublicationItem({ pub, bibtex }: PublicationItemProps) {
         ))}
         <BibTeXButton bibtex={bibtex} />
       </div>
-    </div>
+    </article>
   );
 }

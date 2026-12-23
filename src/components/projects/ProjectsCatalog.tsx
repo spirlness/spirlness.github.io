@@ -9,33 +9,25 @@ import {
   Database,
   ExternalLink,
   FileText,
+  FolderGit2,
   PlayCircle,
   Presentation,
+  Search,
+  X,
 } from "lucide-react";
 import type {
   ProjectCategory,
   ProjectFrontmatter,
-  ProjectStatus,
 } from "@/lib/content-schemas";
 import { ActionLink } from "@/components/ui/ActionLink";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { Tag } from "@/components/ui/Tag";
 import { ProjectMedia } from "@/components/projects/ProjectMedia";
-
-const CATEGORY_LABELS: Record<ProjectCategory, string> = {
-  "open-source": "Open Source",
-  research: "Research",
-  tool: "Tool",
-  dataset: "Dataset",
-};
-
-const STATUS_LABELS: Record<ProjectStatus, string> = {
-  active: "Active",
-  maintained: "Maintained",
-  archived: "Archived",
-  wip: "In Progress",
-};
+import {
+  PROJECT_CATEGORY_LABELS,
+  ProjectStatusBadge,
+} from "@/components/projects/ProjectStatusBadge";
 
 function buildQuickLinks(project: ProjectFrontmatter): {
   href: string;
@@ -74,13 +66,13 @@ function ProjectCard({ project }: { project: ProjectFrontmatter }) {
   const quickLinks = buildQuickLinks(project);
 
   return (
-    <article className="border-b border-gray-100 pb-10 last:border-0">
+    <article className="border-b border-border-subtle pb-10 last:border-0">
       <SmartLink
         href={href}
-        className="group block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4"
+        className="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-bg"
       >
-        {project.thumbnail && (
-          <div className="relative aspect-video bg-gray-900 overflow-hidden rounded-lg mb-5">
+        {project.thumbnail ? (
+          <div className="relative aspect-video bg-[#153635] overflow-hidden rounded-xl mb-5 border border-border-subtle">
             {/* No `interactive` here: the media is wrapped inside a SmartLink. */}
             <ProjectMedia
               title={project.title}
@@ -90,27 +82,46 @@ function ProjectCard({ project }: { project: ProjectFrontmatter }) {
               sizes="(max-width: 800px) 100vw, 800px"
             />
           </div>
+        ) : (
+          <div className="mb-5 flex items-center justify-between gap-4 rounded-xl border border-border bg-surface-muted/70 px-5 py-4 transition-colors group-hover:border-accent-border">
+            <div className="flex items-center gap-3 min-w-0">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-pine text-white">
+                <FolderGit2 className="size-4" aria-hidden="true" />
+              </span>
+              <span className="truncate font-mono text-xs text-ink-secondary">
+                {project.id}
+              </span>
+            </div>
+            {project.featured && (
+              <span className="rounded-full bg-accent-soft px-2.5 py-0.5 font-sans text-[11px] font-medium text-accent">
+                Featured
+              </span>
+            )}
+          </div>
         )}
-        <div className="flex flex-wrap items-center gap-3 text-sm text-gray-600 font-mono mb-3">
-          <span className="inline-flex items-center gap-2">
+
+        <div className="flex flex-wrap items-center gap-2.5 text-xs text-ink-muted font-mono mb-3">
+          <span className="inline-flex items-center gap-1.5">
             <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
             <time dateTime={project.date}>{project.date}</time>
           </span>
           {project.category && (
-            <span className="rounded-full bg-stone-100 px-2.5 py-0.5 font-sans text-xs font-medium text-stone-700">
-              {CATEGORY_LABELS[project.category]}
+            <span className="rounded-full bg-surface-muted px-2.5 py-0.5 font-sans text-xs font-medium text-ink-secondary">
+              {PROJECT_CATEGORY_LABELS[project.category]}
             </span>
           )}
-          {project.status && (
-            <span className="rounded-full border border-stone-200 px-2.5 py-0.5 font-sans text-xs text-stone-600">
-              {STATUS_LABELS[project.status]}
+          {project.status && <ProjectStatusBadge status={project.status} />}
+          {project.featured && project.thumbnail && (
+            <span className="rounded-full bg-accent-soft px-2.5 py-0.5 font-sans text-xs font-medium text-accent">
+              Featured
             </span>
           )}
         </div>
-        <h2 className="text-2xl font-display font-bold text-gray-900 mb-3 group-hover:text-accent transition-colors">
+
+        <h2 className="text-[1.75rem] leading-snug font-display font-normal tracking-[-0.015em] text-ink mb-2.5 group-hover:text-accent transition-colors">
           {project.title}
         </h2>
-        <p className="text-gray-600 leading-relaxed mb-4">
+        <p className="text-ink-secondary leading-relaxed mb-4">
           {project.description}
         </p>
         {project.tags && project.tags.length > 0 && (
@@ -120,13 +131,13 @@ function ProjectCard({ project }: { project: ProjectFrontmatter }) {
             ))}
           </div>
         )}
-        <span className="inline-flex items-center gap-1.5 font-sans text-sm font-medium text-stone-800 group-hover:text-accent transition-colors">
-          Read details <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+        <span className="inline-flex items-center gap-1.5 font-sans text-sm font-medium text-ink group-hover:text-accent transition-colors">
+          Read details <ArrowRight className="w-4 h-4 text-accent transition-transform group-hover:translate-x-1" aria-hidden="true" />
         </span>
       </SmartLink>
 
       {quickLinks.length > 0 && (
-        <div className="mt-5 flex flex-wrap gap-3">
+        <div className="mt-5 flex flex-wrap gap-4">
           {quickLinks.map(({ href: linkHref, label, icon }) => (
             <ActionLink key={`${label}-${linkHref}`} href={linkHref} icon={icon}>
               <span>{label}</span>
@@ -143,6 +154,7 @@ export function ProjectsCatalog({
 }: {
   projects: ProjectFrontmatter[];
 }) {
+  const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<ProjectCategory | "all">("all");
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
 
@@ -163,6 +175,7 @@ export function ProjectsCatalog({
   }, [projects]);
 
   const filteredProjects = useMemo(() => {
+    const normalized = query.trim().toLowerCase();
     return projects.filter((project) => {
       if (selectedCategory !== "all" && project.category !== selectedCategory) {
         return false;
@@ -170,9 +183,11 @@ export function ProjectsCatalog({
       if (selectedTag && !(project.tags ?? []).includes(selectedTag)) {
         return false;
       }
-      return true;
+      if (!normalized) return true;
+      const haystack = `${project.title} ${project.description} ${(project.tags ?? []).join(" ")} ${project.id}`.toLowerCase();
+      return normalized.split(/\s+/).every((token) => haystack.includes(token));
     });
-  }, [projects, selectedCategory, selectedTag]);
+  }, [projects, query, selectedCategory, selectedTag]);
 
   if (projects.length === 0) {
     return <EmptyState>No projects found yet. Check back soon!</EmptyState>;
@@ -180,18 +195,45 @@ export function ProjectsCatalog({
 
   return (
     <div>
-      {(categories.length > 1 || tags.length > 0) && (
-        <div className="mb-10 space-y-4 border-b border-gray-100 pb-6">
+      {(categories.length > 1 || tags.length > 0 || projects.length > 1) && (
+        <div className="mb-10 space-y-4 border-b border-border pb-6 font-sans">
+          {projects.length > 1 && (
+            <div className="relative">
+              <Search
+                className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-muted"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Filter projects by name, description, or stack…"
+                aria-label="Filter projects"
+                className="w-full rounded-xl border border-border bg-surface py-2.5 pl-10 pr-10 text-sm text-ink placeholder:text-ink-muted transition-colors focus:border-accent-border focus:outline-none focus:ring-2 focus:ring-accent/30"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  aria-label="Clear project filter"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-ink-muted hover:bg-surface-muted hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  <X className="size-4" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+          )}
+
           {categories.length > 1 && (
             <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by category">
               <button
                 type="button"
                 onClick={() => setSelectedCategory("all")}
                 aria-pressed={selectedCategory === "all"}
-                className={`rounded-full px-3.5 py-1.5 font-sans text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                   selectedCategory === "all"
-                    ? "bg-stone-900 text-white"
-                    : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                    ? "bg-pine text-white"
+                    : "bg-surface-muted text-ink-secondary hover:bg-surface-hover hover:text-ink"
                 }`}
               >
                 All ({projects.length})
@@ -202,13 +244,13 @@ export function ProjectsCatalog({
                   type="button"
                   onClick={() => setSelectedCategory(category)}
                   aria-pressed={selectedCategory === category}
-                  className={`rounded-full px-3.5 py-1.5 font-sans text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                     selectedCategory === category
-                      ? "bg-stone-900 text-white"
-                      : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                      ? "bg-pine text-white"
+                      : "bg-surface-muted text-ink-secondary hover:bg-surface-hover hover:text-ink"
                   }`}
                 >
-                  {CATEGORY_LABELS[category]}
+                  {PROJECT_CATEGORY_LABELS[category]}
                 </button>
               ))}
             </div>
@@ -220,7 +262,7 @@ export function ProjectsCatalog({
                 <button
                   type="button"
                   onClick={() => setSelectedTag(null)}
-                  className="rounded-full border border-stone-300 px-3 py-1 font-sans text-xs text-stone-600 hover:border-stone-500 hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="rounded-full border border-border px-3 py-1 text-xs text-ink-muted hover:border-accent-border hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   Clear tag
                 </button>
@@ -231,10 +273,10 @@ export function ProjectsCatalog({
                   type="button"
                   onClick={() => setSelectedTag((current) => (current === tag ? null : tag))}
                   aria-pressed={selectedTag === tag}
-                  className={`rounded-full border px-3 py-1 font-sans text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                  className={`rounded-full border px-3 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                     selectedTag === tag
-                      ? "border-accent bg-orange-50 text-accent font-medium"
-                      : "border-gray-200 bg-white text-gray-600 hover:border-gray-400"
+                      ? "border-accent bg-accent-soft text-accent font-medium"
+                      : "border-border bg-surface text-ink-secondary hover:border-accent-border hover:text-ink"
                   }`}
                 >
                   {tag}

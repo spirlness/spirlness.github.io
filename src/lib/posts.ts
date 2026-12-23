@@ -116,6 +116,16 @@ export function getPostFrontmatter(
   return structuredClone(frontmatter);
 }
 
+export function getPostReadingMinutes(
+  slug: string,
+  options: ContentVisibilityOptions = {}
+): number {
+  const includeDrafts = resolveIncludeDrafts(options);
+  const { frontmatter, body } = readPostSource(slug);
+  assertPostVisible(frontmatter, includeDrafts);
+  return readingTime(body);
+}
+
 export function getAllPostFrontmatter(
   options: ContentVisibilityOptions = {}
 ): PostFrontmatter[] {

@@ -1,3 +1,4 @@
+import { ArrowRight, Clock } from "lucide-react";
 import type { PostFrontmatter } from "@/lib/posts";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { Tag } from "@/components/ui/Tag";
@@ -5,6 +6,7 @@ import { Tag } from "@/components/ui/Tag";
 interface PostCardProps {
   post: PostFrontmatter;
   href: string;
+  readingMinutes?: number;
   showTags?: boolean;
   showReadMore?: boolean;
 }
@@ -12,36 +14,64 @@ interface PostCardProps {
 export function PostCard({
   post,
   href,
+  readingMinutes,
   showTags = false,
   showReadMore = false,
 }: PostCardProps) {
   return (
-    <article className="group">
+    <article className="group border-b border-border-subtle pb-10 last:border-0">
       <SmartLink
         href={href}
-        className="block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4"
+        className="block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-bg"
       >
-        <div className="flex flex-col md:flex-row md:items-baseline justify-between mb-2">
-          <h2 className="text-2xl font-bold font-display group-hover:text-accent group-focus-within:text-accent transition-colors">
-            {post.title}
-          </h2>
-          <time className="text-sm font-mono text-gray-600">
+        <div className="mb-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-xs text-ink-muted">
+          <time className="font-mono" dateTime={post.date}>
             {post.date}
           </time>
+          {typeof readingMinutes === "number" && (
+            <>
+              <span className="size-1 rounded-full bg-border" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1">
+                <Clock className="size-3" aria-hidden="true" />
+                {readingMinutes} min read
+              </span>
+            </>
+          )}
+          {post.lang === "zh" && (
+            <>
+              <span className="size-1 rounded-full bg-border" aria-hidden="true" />
+              <span className="rounded-full bg-surface-muted px-2 py-0.5 text-[11px] font-medium text-ink-secondary">
+                中文
+              </span>
+            </>
+          )}
         </div>
-        <p className="text-gray-600 leading-relaxed text-lg">
+
+        <h2 className="text-[1.75rem] leading-snug font-normal font-display tracking-[-0.015em] text-ink group-hover:text-accent group-focus-within:text-accent transition-colors">
+          {post.title}
+        </h2>
+
+        <p className="mt-2.5 text-ink-secondary leading-relaxed text-[1.0625rem]">
           {post.excerpt}
         </p>
+
         {showTags && post.tags.length > 0 && (
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap gap-2">
             {post.tags.map((tag) => (
-              <Tag key={tag} variant="muted">#{tag}</Tag>
+              <Tag key={tag} variant="muted">
+                #{tag}
+              </Tag>
             ))}
           </div>
         )}
+
         {showReadMore && (
-          <div className="mt-4 flex items-center gap-1 text-sm font-display font-bold text-accent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
-            READ MORE <span aria-hidden="true">→</span>
+          <div className="mt-4 inline-flex items-center gap-1.5 font-sans text-xs font-semibold tracking-wider text-ink-secondary group-hover:text-accent group-focus-within:text-accent transition-colors">
+            <span>READ MORE</span>
+            <ArrowRight
+              className="size-3.5 text-accent transition-transform duration-200 group-hover:translate-x-1"
+              aria-hidden="true"
+            />
           </div>
         )}
       </SmartLink>

@@ -72,12 +72,12 @@ export function MaterialsSection({
   }
 
   return (
-    <section id="materials" className="mt-16 pt-12 border-t border-gray-200 scroll-mt-24">
+    <section id="materials" className="mt-16 pt-12 border-t border-border scroll-mt-24">
       <div className="mb-8">
-        <h2 className="text-3xl font-display font-bold text-gray-900 mb-2">
+        <h2 className="text-3xl font-display font-normal tracking-[-0.015em] text-ink mb-2">
           Academic Materials
         </h2>
-        <p className="text-gray-600">
+        <p className="text-ink-secondary">
           Lecture notes, slides, tutorials, and open datasets.
         </p>
       </div>
@@ -90,8 +90,8 @@ export function MaterialsSection({
             aria-pressed={selectedCategory === "all"}
             className={`rounded-full px-3.5 py-1.5 font-sans text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
               selectedCategory === "all"
-                ? "bg-stone-900 text-white"
-                : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                ? "bg-pine text-white"
+                : "bg-surface-muted text-ink-secondary hover:bg-surface-hover hover:text-ink"
             }`}
           >
             All ({materials.length})
@@ -104,8 +104,8 @@ export function MaterialsSection({
               aria-pressed={selectedCategory === category}
               className={`rounded-full px-3.5 py-1.5 font-sans text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                 selectedCategory === category
-                  ? "bg-stone-900 text-white"
-                  : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                  ? "bg-pine text-white"
+                  : "bg-surface-muted text-ink-secondary hover:bg-surface-hover hover:text-ink"
               }`}
             >
               {CATEGORY_LABELS[category]}
@@ -114,26 +114,30 @@ export function MaterialsSection({
         </div>
       )}
 
-      <div className="divide-y divide-gray-100">
+      <div className="divide-y divide-border-subtle">
         {filtered.map((material) => {
           const links = buildMaterialLinks(material);
           return (
-            <article key={material.id} className="py-6 first:pt-2 last:pb-0">
-              <div className="flex flex-wrap items-center gap-3 mb-2 text-xs font-mono text-gray-600">
+            <article
+              key={material.id}
+              id={`material-${material.id}`}
+              className="anchor-target scroll-mt-28 rounded-xl px-3 -mx-3 py-6 first:pt-2 last:pb-0 transition-colors"
+            >
+              <div className="flex flex-wrap items-center gap-3 mb-2 text-xs font-mono text-ink-muted">
                 <time dateTime={material.date}>{material.date}</time>
-                <span className="rounded-full bg-stone-100 px-2.5 py-0.5 font-sans font-medium text-stone-700">
+                <span className="rounded-full bg-surface-muted px-2.5 py-0.5 font-sans font-medium text-ink-secondary">
                   {CATEGORY_LABELS[material.category]}
                 </span>
                 {material.venue && (
-                  <span className="font-sans text-stone-600 italic">
+                  <span className="font-sans text-ink-muted italic">
                     {material.venue}
                   </span>
                 )}
               </div>
-              <h3 className="text-xl font-display font-medium text-gray-900 mb-2 leading-tight">
+              <h3 className="text-[1.35rem] font-display font-normal text-ink mb-2 leading-snug">
                 {material.title}
               </h3>
-              <p className="text-gray-600 leading-relaxed mb-3">
+              <p className="text-ink-secondary leading-relaxed mb-3">
                 {material.description}
               </p>
               {material.tags && material.tags.length > 0 && (
@@ -144,7 +148,7 @@ export function MaterialsSection({
                 </div>
               )}
               {links.length > 0 && (
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-wrap gap-4">
                   {links.map(({ href, label, icon }) => (
                     <ActionLink key={`${label}-${href}`} href={href} icon={icon}>
                       <span>{label}</span>

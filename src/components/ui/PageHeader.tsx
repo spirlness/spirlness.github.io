@@ -12,26 +12,26 @@ export function PageHeader({
   const compact = variant === "compact";
   const titleClass =
     variant === "compact"
-      ? "text-4xl"
+      ? "text-4xl sm:text-[2.75rem]"
       : variant === "tag"
         ? "text-4xl sm:text-5xl"
-        : "text-5xl";
+        : "text-4xl sm:text-5xl";
   const descriptionClass =
     variant === "compact"
-      ? "text-lg text-gray-600 max-w-2xl"
+      ? "text-lg text-ink-secondary max-w-2xl leading-relaxed"
       : variant === "tag"
-        ? "text-lg text-gray-600"
-        : "text-xl text-gray-600 font-serif italic";
+        ? "text-lg text-ink-secondary leading-relaxed"
+        : "text-lg sm:text-xl text-ink-secondary font-serif italic leading-relaxed";
 
   return (
-    <header className={compact ? "mb-12" : "mb-16"}>
+    <header className={compact ? "mb-12" : "mb-14"}>
       {eyebrow && (
-        <p className="text-sm font-display font-bold tracking-widest text-accent uppercase mb-3">
+        <p className="mb-3 font-sans text-xs font-semibold tracking-widest text-accent uppercase">
           {eyebrow}
         </p>
       )}
       <h1
-        className={`font-display font-bold text-gray-900 mb-4 ${titleClass}`}
+        className={`font-display font-normal tracking-[-0.02em] leading-[1.08] text-ink mb-4 ${titleClass}`}
       >
         {title}
       </h1>

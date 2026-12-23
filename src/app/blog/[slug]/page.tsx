@@ -16,6 +16,8 @@ import { buildPageMetadata } from "@/lib/metadata";
 import { PostHeader } from "@/components/blog/PostHeader";
 import { PostBody } from "@/components/blog/PostBody";
 import { PostFooter } from "@/components/blog/PostFooter";
+import { ReadingProgressBar } from "@/components/blog/ReadingProgressBar";
+import { ReadingFloatingBar } from "@/components/blog/ReadingFloatingBar";
 
 interface PostPageProps {
   params: Promise<{
@@ -80,6 +82,7 @@ export default async function PostPage({ params }: PostPageProps) {
 
   return (
     <main id="main-content" tabIndex={-1} className="py-10 sm:py-16">
+      <ReadingProgressBar />
       <article lang={frontmatter.lang ?? "en"}>
         <JsonLd
           data={{
@@ -118,6 +121,7 @@ export default async function PostPage({ params }: PostPageProps) {
           }))}
         />
       </article>
+      <ReadingFloatingBar headings={headings} />
     </main>
   );
 }

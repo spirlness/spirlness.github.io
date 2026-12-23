@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
-import { serif, display, sans } from "@/lib/fonts";
+import { serif, display, sans, mono } from "@/lib/fonts";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
+import { getSearchIndex } from "@/lib/search-index";
 import Navbar from "@/components/layout/Navbar";
+import { CommandPalette } from "@/components/layout/CommandPalette";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 import { siteProfile } from "@/content/site";
 import "./globals.css";
 
@@ -23,24 +27,26 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const searchIndex = getSearchIndex();
+
   return (
     <html
+      id="top"
       lang="en"
-      className={`${serif.variable} ${display.variable} ${sans.variable} antialiased`}
+      suppressHydrationWarning
+      className={`${serif.variable} ${display.variable} ${sans.variable} ${mono.variable} antialiased scroll-smooth`}
     >
-      <body className="min-h-screen font-serif bg-[#fdfdfd] text-gray-900">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="min-h-screen font-serif bg-bg text-ink flex flex-col">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
         <Navbar navTitle={siteProfile.navTitle} navLinks={siteProfile.navLinks} />
-        {children}
-        <footer className="distill-grid py-16 border-t border-gray-100 mt-16 text-gray-600 text-sm">
-          <div />
-          <div>
-            © {new Date().getFullYear()} {siteProfile.name}. Built with Next.js and Distill aesthetics.
-          </div>
-          <div />
-        </footer>
+        <CommandPalette items={searchIndex} />
+        <div className="flex-1">{children}</div>
+        <SiteFooter />
       </body>
     </html>
   );

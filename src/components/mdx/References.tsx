@@ -24,26 +24,26 @@ export function References({ references }: ReferencesProps) {
   }
 
   return (
-    <section className="not-prose mt-24 pt-12 border-t border-gray-100">
-      <h2 className="text-2xl font-bold mb-8 font-display text-gray-800 border-b border-gray-100 pb-2">
+    <section className="not-prose mt-20 pt-10 border-t border-border">
+      <h2 className="text-2xl font-normal mb-8 font-display text-ink border-b border-border-subtle pb-2.5">
         References
       </h2>
-      <ol className="space-y-6">
+      <ol className="space-y-5">
         {references.map((pub, index) => {
           return (
             <li
               key={pub.id}
               id={`ref-${index + 1}`}
-              className="flex gap-4 text-gray-700"
+              className="anchor-target flex gap-4 rounded-xl px-3 py-2 -mx-3 text-ink-secondary scroll-mt-28 transition-colors"
             >
-              <span className="font-mono text-gray-600 flex-none">
+              <span className="font-mono text-xs pt-1 text-accent flex-none">
                 [{index + 1}]
               </span>
               <div>
-                <p className="font-medium text-gray-900 leading-snug">
+                <p className="font-medium text-ink leading-snug">
                   {pub.title}
                 </p>
-                <p className="text-sm text-gray-600 italic mt-1">
+                <p className="text-sm text-ink-muted italic mt-1">
                   {pub.authors} — {pub.journal || pub.booktitle} ({pub.year})
                 </p>
                 <div className="flex flex-wrap gap-4 mt-2">

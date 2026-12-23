@@ -1,56 +1,63 @@
-import React from 'react';
-import type { MDXComponents } from 'mdx/types';
-import { SideNote } from './SideNote';
-import { MathBlock } from './MathBlock';
-import { CodeBlock } from './CodeBlock';
-import { isSafeHref } from '@/lib/links';
-import { isSafeSrcSet, isSafeMediaUrl } from '@/lib/media-srcset';
-import { SmartLink } from '@/components/ui/SmartLink';
+import React from "react";
+import type { MDXComponents } from "mdx/types";
+import { SideNote } from "./SideNote";
+import { MathBlock } from "./MathBlock";
+import { CodeBlock } from "./CodeBlock";
+import { HeadingAnchor } from "./HeadingAnchor";
+import { isSafeHref } from "@/lib/links";
+import { isSafeSrcSet, isSafeMediaUrl } from "@/lib/media-srcset";
+import { SmartLink } from "@/components/ui/SmartLink";
 
 /**
  * Container classes for rendered MDX article bodies. Element typography comes
  * from @tailwindcss/typography (`prose`); the prose-* modifiers below pin the
- * Distill look (orange blockquote, bordered h2, display font headings).
+ * Distill look (warm terracotta blockquote, bordered h2, display font headings)
+ * using semantic tokens so light and dark themes remain balanced.
  * `max-w-none` disables prose's 65ch measure — the distill-grid centre column
  * already constrains width to 800px.
  */
 export const articleProse = [
   // Base typography layout
-  'prose',
-  'prose-lg',
-  'max-w-none',
-  'min-w-0',
+  "prose",
+  "prose-lg",
+  "max-w-none",
+  "min-w-0",
 
-  // Headings
-  'prose-headings:font-display',
-  'prose-headings:text-gray-800',
+  // Headings (natural 400 weight for DM Serif Display to prevent faux-bold)
+  "prose-headings:font-display",
+  "prose-headings:font-normal",
+  "prose-headings:tracking-[-0.015em]",
+  "prose-headings:text-ink",
 
   // H2 headings
-  'prose-h2:mt-12',
-  'prose-h2:mb-6',
-  'prose-h2:pb-2',
-  'prose-h2:border-b',
-  'prose-h2:border-gray-100',
-  'prose-h2:text-2xl',
+  "prose-h2:mt-14",
+  "prose-h2:mb-6",
+  "prose-h2:pb-2.5",
+  "prose-h2:border-b",
+  "prose-h2:border-border-subtle",
+  "prose-h2:text-[1.75rem]",
 
   // H3 headings
-  'prose-h3:mt-8',
-  'prose-h3:mb-4',
-  'prose-h3:text-xl',
+  "prose-h3:mt-9",
+  "prose-h3:mb-4",
+  "prose-h3:text-[1.35rem]",
 
   // Blockquotes
-  'prose-blockquote:border-orange-200',
-  'prose-blockquote:bg-orange-50/20',
-  'prose-blockquote:rounded-r-lg',
-  'prose-blockquote:py-2',
-  'prose-blockquote:pl-6',
-  'prose-blockquote:text-gray-600',
+  "prose-blockquote:border-accent-border",
+  "prose-blockquote:bg-accent-soft/50",
+  "prose-blockquote:rounded-r-xl",
+  "prose-blockquote:py-2.5",
+  "prose-blockquote:pl-6",
+  "prose-blockquote:pr-4",
+  "prose-blockquote:text-ink-secondary",
 
   // Images & HR
-  'prose-img:rounded-lg',
-  'prose-img:my-8',
-  'prose-hr:border-gray-100',
-].join(' ');
+  "prose-img:rounded-xl",
+  "prose-img:my-8",
+  "prose-img:border",
+  "prose-img:border-border-subtle",
+  "prose-hr:border-border-subtle",
+].join(" ");
 
 /**
  * Custom MDX component mapping for Distill-style layout.
@@ -58,8 +65,9 @@ export const articleProse = [
  * Element typography (h2/p/ul/table/…) lives in `articleProse` via the
  * typography plugin, not in per-element overrides. Only the entries that carry
  * behavior or must coexist with rehype-pretty-code output stay here:
+ * - `h2`/`h3` add hover/focus permalink copy buttons when rehype-slug assigns an id;
  * - `a` adds target=_blank + accent styling for external links;
- * - `pre`/`code` keep the dark block / pink inline look over shiki token spans
+ * - `pre`/`code` keep the dark block / harmonious terracotta inline look over shiki token spans
  *   (utilities on the element beat the plugin's `:where()` selectors).
  * The page shell renders the article's only h1. Compilation rejects body h1
  * headings (including explicit JSX); post sections start at ##.
@@ -69,6 +77,19 @@ export const mdxComponents: MDXComponents = {
   SideNote,
   MathBlock,
 
+  h2: ({ id, className, children, ...props }) => (
+    <h2 id={id} className={`group/heading scroll-mt-28 ${className ?? ""}`} {...props}>
+      <span>{children}</span>
+      {id && <HeadingAnchor id={id} />}
+    </h2>
+  ),
+  h3: ({ id, className, children, ...props }) => (
+    <h3 id={id} className={`group/heading scroll-mt-28 ${className ?? ""}`} {...props}>
+      <span>{children}</span>
+      {id && <HeadingAnchor id={id} />}
+    </h3>
+  ),
+
   a: ({ className, href, children, ...props }) => {
     if (!isSafeHref(href)) {
       return <span className={className}>{children}</span>;
@@ -77,7 +98,7 @@ export const mdxComponents: MDXComponents = {
     return (
       <SmartLink
         href={href}
-        className={`text-accent font-medium underline underline-offset-2 decoration-orange-200 hover:decoration-accent ${className ?? ""}`}
+        className={`text-accent font-medium underline underline-offset-3 decoration-accent-border hover:decoration-accent transition-colors ${className ?? ""}`}
         {...props}
       >
         {children}
@@ -214,12 +235,12 @@ export const mdxComponents: MDXComponents = {
   // rehype-pretty-code 标记块级代码时使用 data-language，而不一定有 language-* 类。
   // 保留行内代码样式；块级代码按内容宽度展开，由外层 pre 提供横向滚动。
   code: ({ className, ...props }) => {
-    const isBlock = /language-/.test(className ?? '') || 'data-language' in props;
+    const isBlock = /language-/.test(className ?? "") || "data-language" in props;
     return isBlock ? (
-      <code className={`block w-max min-w-full bg-transparent p-0 font-mono text-inherit ${className ?? ''}`} {...props} />
+      <code className={`block w-max min-w-full bg-transparent p-0 font-mono text-inherit ${className ?? ""}`} {...props} />
     ) : (
       <code
-        className={`bg-gray-100 rounded px-1.5 py-0.5 text-sm font-mono text-pink-700 wrap-anywhere ${className ?? ''}`}
+        className={`rounded-md bg-[var(--code-inline-bg)] px-1.5 py-0.5 text-[0.875em] font-mono text-[var(--code-inline-ink)] wrap-anywhere ${className ?? ""}`}
         {...props}
       />
     );

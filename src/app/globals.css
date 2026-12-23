@@ -2,17 +2,85 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  --bg: #fdfdfd;
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --surface-muted: #f2efe9;
+  --surface-hover: #e9e4db;
+  --ink: #1c1917;
+  --ink-secondary: #524d47;
+  --ink-muted: #6c655d;
+  --border: #e5e1d8;
+  --border-subtle: #efece4;
   --accent: #a84227;
-  --accent-hover: #8d3520;
+  --accent-hover: #89321b;
+  --accent-soft: #f9ede7;
+  --accent-border: #e6c3b3;
+  --brand-pine: #153635;
+  --brand-pine-hover: #1e4b49;
+  --nav-bg: rgba(250, 249, 246, 0.88);
+  --code-inline-bg: #f1ede6;
+  --code-inline-ink: #8f351e;
+  --overlay-scrim: rgba(20, 24, 23, 0.48);
+  --status-active: #23634b;
+  --status-active-bg: #eaf5ef;
+  --status-maintained: #2e5d75;
+  --status-maintained-bg: #ecf4f8;
+  --status-wip: #945611;
+  --status-wip-bg: #fdf4e6;
+  --status-archived: #68625b;
+  --status-archived-bg: #f1efec;
 }
 
-@theme {
+[data-theme="dark"] {
+  --bg: #111615;
+  --surface: #18201e;
+  --surface-muted: #202a27;
+  --surface-hover: #293632;
+  --ink: #ede9e1;
+  --ink-secondary: #bfb8ac;
+  --ink-muted: #938c81;
+  --border: #2b3734;
+  --border-subtle: #202a27;
+  --accent: #e0835f;
+  --accent-hover: #eca083;
+  --accent-soft: rgba(224, 131, 95, 0.14);
+  --accent-border: rgba(224, 131, 95, 0.34);
+  --brand-pine: #1d4a48;
+  --brand-pine-hover: #265f5c;
+  --nav-bg: rgba(17, 22, 21, 0.86);
+  --code-inline-bg: #222c29;
+  --code-inline-ink: #ebb097;
+  --overlay-scrim: rgba(6, 9, 8, 0.72);
+  --status-active: #6ec4a0;
+  --status-active-bg: rgba(110, 196, 160, 0.14);
+  --status-maintained: #7fb4d4;
+  --status-maintained-bg: rgba(127, 180, 212, 0.14);
+  --status-wip: #e5b567;
+  --status-wip-bg: rgba(229, 181, 103, 0.14);
+  --status-archived: #a19b90;
+  --status-archived-bg: rgba(161, 155, 144, 0.14);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-hover: var(--surface-hover);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
-  --font-serif: var(--font-serif);
-  --font-display: var(--font-display);
-  --font-sans: var(--font-sans);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-border: var(--accent-border);
+  --color-pine: var(--brand-pine);
+  --color-pine-hover: var(--brand-pine-hover);
+  --font-serif: var(--font-source-serif), "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", Georgia, serif;
+  --font-display: var(--font-dm-display), "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", Georgia, serif;
+  --font-sans: var(--font-ibm-sans), "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: var(--font-ibm-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 /* Account for the sticky header when following any fragment link. A bare
@@ -21,6 +89,8 @@
 html,
 :root {
   scroll-padding-top: 9rem;
+  background-color: var(--bg);
+  color: var(--ink);
 }
 
 @media (min-width: 640px) {
@@ -31,13 +101,86 @@ html,
 }
 
 body {
-  @apply bg-[#fdfdfd] text-gray-900;
+  background-color: var(--bg);
+  color: var(--ink);
   font-feature-settings: "kern" 1, "liga" 1;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.theme-icon-sun {
+  display: none;
+}
+
+.theme-icon-moon {
+  display: block;
+}
+
+[data-theme="dark"] .theme-icon-sun {
+  display: block;
+}
+
+[data-theme="dark"] .theme-icon-moon {
+  display: none;
+}
+
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--ink);
 }
 
 .distill-grid {
   display: grid;
   grid-template-columns: minmax(1rem, 1fr) minmax(0, 800px) minmax(1rem, 1fr);
+}
+
+/* Bind typography plugin colors to semantic tokens so prose adapts cleanly
+   across light and dark themes without breaking Shiki code token styling. */
+.prose {
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-lead: var(--ink-secondary);
+  --tw-prose-links: var(--accent);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-counters: var(--ink-muted);
+  --tw-prose-bullets: var(--accent-border);
+  --tw-prose-hr: var(--border-subtle);
+  --tw-prose-quotes: var(--ink-secondary);
+  --tw-prose-quote-borders: var(--accent-border);
+  --tw-prose-captions: var(--ink-muted);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border-subtle);
+}
+
+/* Refined rhythm for Chinese prose articles. */
+article[lang="zh"] .prose {
+  line-height: 1.9;
+  letter-spacing: 0.01em;
+}
+
+.prose :where(table) {
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+}
+
+.prose :where(thead th) {
+  color: var(--ink);
+  font-weight: 600;
+  background-color: var(--surface-muted);
+  padding: 0.65rem 0.85rem;
+}
+
+.prose :where(tbody td) {
+  padding: 0.65rem 0.85rem;
+}
+
+.prose :where(img) {
+  cursor: zoom-in;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.prose :where(img):hover {
+  box-shadow: 0 12px 32px -16px rgba(21, 54, 53, 0.35);
 }
 
 .katex-display {
@@ -67,7 +210,9 @@ body {
   top: 1rem;
   z-index: 100;
   transform: translateY(-6rem);
-  background: #ffffff;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
   padding: 0.5rem 1rem;
   border-radius: 0.375rem;
   font-size: 0.875rem;
@@ -80,6 +225,87 @@ body {
 
 #main-content:focus {
   outline: none;
+}
+
+/* Subtle highlight when jumping to a reference, publication, or material anchor. */
+.anchor-target:target {
+  animation: target-flash 1.8s ease-out;
+}
+
+@keyframes target-flash {
+  0% {
+    background-color: var(--accent-soft);
+  }
+  70% {
+    background-color: var(--accent-soft);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+@keyframes dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes palette-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes popover-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes overlay-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-dialog-enter {
+  animation: dialog-enter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-palette-enter {
+  animation: palette-enter 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-popover-enter {
+  animation: popover-enter 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-overlay-enter {
+  animation: overlay-enter 160ms ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {

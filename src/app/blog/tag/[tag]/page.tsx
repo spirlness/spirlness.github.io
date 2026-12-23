@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { getAllTags, getPostsByTag, postHref } from "@/lib/posts";
+import {
+  getAllTags,
+  getPostReadingMinutes,
+  getPostsByTag,
+  postHref,
+} from "@/lib/posts";
 import { notFound } from "next/navigation";
 import { EMPTY_STATIC_PARAM } from "@/lib/content-id";
 import { siteProfile } from "@/content/site";
@@ -43,12 +48,12 @@ export default async function TagPage({
   }
 
   return (
-    <div className="distill-grid py-16">
+    <div className="distill-grid py-14 sm:py-16">
       <div />
       <main id="main-content" tabIndex={-1}>
         <SmartLink
           href="/blog/"
-          className="inline-flex items-center gap-2 text-sm font-display font-medium text-gray-600 hover:text-accent transition-colors mb-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+          className="inline-flex items-center gap-2 text-sm font-sans font-medium text-ink-muted hover:text-accent transition-colors mb-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           All Posts
@@ -61,12 +66,13 @@ export default async function TagPage({
           variant="tag"
         />
 
-        <div className="space-y-12">
+        <div className="space-y-10">
           {posts.map((post) => (
             <PostCard
               key={post.slug}
               post={post}
               href={postHref(post.slug)}
+              readingMinutes={getPostReadingMinutes(post.slug)}
               showTags
               showReadMore
             />
