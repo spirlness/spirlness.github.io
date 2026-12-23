@@ -18,10 +18,10 @@ export function PageHeader({
         : "text-4xl sm:text-[3.25rem]";
   const descriptionClass =
     variant === "compact"
-      ? "text-lg text-stone-600 max-w-2xl leading-relaxed"
+      ? "text-lg text-ink-secondary max-w-2xl leading-relaxed"
       : variant === "tag"
-        ? "text-lg text-stone-600 leading-relaxed"
-        : "text-lg sm:text-xl text-stone-600 max-w-2xl leading-relaxed";
+        ? "text-lg text-ink-secondary leading-relaxed"
+        : "text-lg sm:text-xl text-ink-secondary max-w-2xl leading-relaxed";
 
   return (
     <header className={compact ? "mb-10" : "mb-12 border-b border-outline-subtle pb-8"}>
@@ -31,7 +31,7 @@ export function PageHeader({
         </p>
       )}
       <h1
-        className={`font-display tracking-[-0.025em] leading-[1.08] text-stone-950 mb-4 ${titleClass}`}
+        className={`font-display tracking-[-0.025em] leading-[1.08] text-ink mb-4 ${titleClass}`}
       >
         {title}
       </h1>

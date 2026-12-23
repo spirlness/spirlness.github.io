@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import {
   BookOpen,
+  ChevronDown,
   Code,
   Database,
   ExternalLink,
@@ -20,12 +21,6 @@ import {
 import { BibTeXButton } from "@/components/publications/BibTeXButton";
 import { ActionLink } from "@/components/ui/ActionLink";
 
-/**
- * Normalize an author name so highlighting survives BibTeX format drift.
- * Strips grouping braces ({F}uying -> Fuying) and rewrites surname-first
- * entries ("Li, Fuying") to given-name-first ("Fuying Li") so all the
- * canonical forms match the same way.
- */
 function normalizeAuthor(name: string): string {
   const cleaned = name.replace(/[{}]/g, "").replace(/\s+/g, " ").trim();
   const commaIndex = cleaned.indexOf(",");
@@ -51,7 +46,7 @@ function HighlightAuthors({ authors }: { authors: string }) {
         return (
           <span key={index}>
             {isMe ? (
-              <strong className="font-semibold text-brand underline decoration-brand/30 underline-offset-4">
+              <strong className="font-semibold text-accent underline decoration-accent/35 underline-offset-4">
                 {author}
               </strong>
             ) : (
@@ -87,30 +82,37 @@ const PRIMARY_KINDS = new Set<PublicationLinkKind>(["pdf", "code"]);
 
 export function PublicationItem({ pub, bibtex }: PublicationItemProps) {
   return (
-    <article className="py-6 first:pt-6 last:pb-6">
-      <h3 className="font-display text-[1.35rem] leading-snug tracking-[-0.01em] text-stone-950 mb-2">
+    <article
+      id={`pub-${pub.id}`}
+      className="anchor-target scroll-mt-28 rounded-xl px-3 -mx-3 py-6 first:pt-6 last:pb-6 transition-colors"
+    >
+      <h3 className="font-display text-[1.35rem] leading-snug tracking-[-0.01em] text-ink mb-2">
         {pub.title}
       </h3>
-      <div className="text-[0.95rem] leading-relaxed text-stone-600 mb-2">
+      <div className="text-[0.95rem] leading-relaxed text-ink-secondary mb-2">
         <HighlightAuthors authors={pub.authors} />
       </div>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-stone-600 mb-4">
-        <span className="italic text-stone-700">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-ink-muted mb-4">
+        <span className="italic text-ink-secondary">
           {pub.journal || pub.booktitle}
           {pub.year ? `, ${pub.year}` : ""}
         </span>
         {pub.verification === "unverified" && (
-          <span className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 font-sans text-xs text-amber-900">
+          <span className="rounded-full border border-[var(--status-wip)]/30 bg-[var(--status-wip-bg)] px-2.5 py-0.5 font-sans text-xs text-[var(--status-wip)]">
             Details pending verification
           </span>
         )}
       </div>
       {pub.abstract && (
-        <details className="mb-4 rounded-xl border border-outline-subtle bg-surface-low/80 px-4 py-3 text-sm text-stone-700">
-          <summary className="cursor-pointer font-sans text-xs font-medium uppercase tracking-[0.08em] text-stone-700 transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
-            Abstract
+        <details className="group/abstract mb-4 rounded-xl border border-outline-subtle bg-surface-low/80 px-4 py-3 text-sm text-ink-secondary">
+          <summary className="flex cursor-pointer list-none items-center justify-between font-sans text-xs font-medium uppercase tracking-[0.08em] text-ink transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded [&::-webkit-details-marker]:hidden">
+            <span>Abstract</span>
+            <ChevronDown
+              className="size-4 text-ink-muted transition-transform duration-200 group-open/abstract:rotate-180"
+              aria-hidden="true"
+            />
           </summary>
-          <p className="mt-2.5 leading-relaxed text-stone-600">
+          <p className="mt-2.5 border-t border-outline-subtle/70 pt-2.5 leading-relaxed text-ink-secondary">
             {pub.abstract}
           </p>
         </details>

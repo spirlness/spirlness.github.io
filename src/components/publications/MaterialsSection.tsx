@@ -130,10 +130,10 @@ export function MaterialsSection({
           <p className="mb-2 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-accent">
             Open Resources
           </p>
-          <h2 className="font-display text-3xl tracking-[-0.02em] text-stone-950">
+          <h2 className="font-display text-3xl tracking-[-0.02em] text-ink">
             Academic Materials
           </h2>
-          <p className="mt-2 text-stone-600">
+          <p className="mt-2 text-ink-secondary">
             Lecture notes, slides, tutorials, and open datasets.
           </p>
         </div>
@@ -148,10 +148,10 @@ export function MaterialsSection({
               type="button"
               onClick={() => setSelectedCategory("all")}
               aria-pressed={selectedCategory === "all"}
-              className={`min-h-9 rounded-full border px-3.5 py-1.5 font-sans text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
+              className={`min-h-9 rounded-full border px-3.5 py-1.5 font-sans text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
                 selectedCategory === "all"
                   ? "border-brand bg-brand text-white"
-                  : "border-outline-subtle bg-surface-card text-stone-700 hover:border-outline-strong hover:bg-surface-low"
+                  : "border-outline-subtle bg-surface-card text-ink-secondary hover:border-outline-strong hover:bg-surface-low"
               }`}
             >
               All ({materials.length})
@@ -162,10 +162,10 @@ export function MaterialsSection({
                 type="button"
                 onClick={() => setSelectedCategory(category)}
                 aria-pressed={selectedCategory === category}
-                className={`min-h-9 rounded-full border px-3.5 py-1.5 font-sans text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
+                className={`min-h-9 rounded-full border px-3.5 py-1.5 font-sans text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
                   selectedCategory === category
                     ? "border-brand bg-brand text-white"
-                    : "border-outline-subtle bg-surface-card text-stone-700 hover:border-outline-strong hover:bg-surface-low"
+                    : "border-outline-subtle bg-surface-card text-ink-secondary hover:border-outline-strong hover:bg-surface-low"
                 }`}
               >
                 {CATEGORY_META[category].label}
@@ -182,12 +182,13 @@ export function MaterialsSection({
           return (
             <article
               key={material.id}
-              className="flex flex-col justify-between rounded-2xl border border-outline-subtle bg-surface-card p-6 transition-all duration-200 hover:border-outline-strong hover:shadow-[0_12px_30px_-22px_rgba(21,54,53,0.4)]"
+              id={`material-${material.id}`}
+              className="anchor-target scroll-mt-28 flex flex-col justify-between rounded-2xl border border-outline-subtle bg-surface-card p-6 transition-all duration-200 hover:border-outline-strong hover:shadow-[0_12px_30px_-22px_rgba(21,54,53,0.4)]"
             >
               <div>
                 <div className="mb-4 flex items-center justify-between gap-3">
                   <div className="inline-flex items-center gap-2.5">
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand-container/80 text-on-brand-container">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand-container text-on-brand-container">
                       {meta.icon}
                     </span>
                     <span className="font-sans text-xs font-medium text-on-brand-container">
@@ -196,23 +197,23 @@ export function MaterialsSection({
                   </div>
                   <time
                     dateTime={material.date}
-                    className="font-mono text-xs text-stone-500"
+                    className="font-mono text-xs text-ink-muted"
                   >
                     {material.date}
                   </time>
                 </div>
 
-                <h3 className="font-display text-[1.4rem] leading-snug tracking-[-0.015em] text-stone-950">
+                <h3 className="font-display text-[1.4rem] leading-snug tracking-[-0.015em] text-ink">
                   {material.title}
                 </h3>
 
                 {material.venue && (
-                  <p className="mt-1.5 font-sans text-xs italic text-stone-500">
+                  <p className="mt-1.5 font-sans text-xs italic text-ink-muted">
                     {material.venue}
                   </p>
                 )}
 
-                <p className="mt-3 text-[0.95rem] leading-relaxed text-stone-600">
+                <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-secondary">
                   {material.description}
                 </p>
 

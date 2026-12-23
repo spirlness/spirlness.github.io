@@ -1,7 +1,7 @@
 export function EmptyState({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-dashed border-outline-strong/70 bg-surface-card/70 px-6 py-12 text-center">
-      <p className="font-sans text-sm text-stone-600">{children}</p>
+    <div className="py-12 px-6 text-center border border-dashed border-outline-subtle bg-surface-card/70 rounded-2xl">
+      <p className="text-ink-muted italic">{children}</p>
     </div>
   );
 }

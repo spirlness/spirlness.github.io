@@ -115,13 +115,19 @@ function citationPlugin(references: Publication[], slug: string) {
             children: [{ type: "text", value: `[${number}]` }],
             data: {
               hProperties: {
+                "data-citation-index": String(number),
+                "data-citation-key": key,
                 className: [
+                  "citation-link",
                   "text-accent",
                   "text-xs",
                   "align-super",
+                  "font-sans",
                   "font-medium",
                   "no-underline",
                   "hover:underline",
+                  "px-0.5",
+                  "rounded-sm",
                 ],
               },
             },

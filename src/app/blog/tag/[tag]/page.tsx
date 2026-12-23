@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { getAllTags, getPostsByTag, postHref } from "@/lib/posts";
+import {
+  getAllTags,
+  getPostReadingMinutes,
+  getPostsByTag,
+  postHref,
+} from "@/lib/posts";
 import { notFound } from "next/navigation";
 import { EMPTY_STATIC_PARAM } from "@/lib/content-id";
 import { siteProfile } from "@/content/site";
@@ -48,7 +53,7 @@ export default async function TagPage({
       <main id="main-content" tabIndex={-1}>
         <SmartLink
           href="/blog/"
-          className="mb-8 inline-flex min-h-9 items-center gap-2 rounded-full border border-outline-subtle bg-surface-card px-3.5 py-1.5 font-sans text-xs font-medium text-stone-700 transition-colors hover:border-brand/35 hover:bg-brand-container/50 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+          className="mb-8 inline-flex min-h-9 items-center gap-2 rounded-full border border-outline-subtle bg-surface-card px-3.5 py-1.5 font-sans text-xs font-medium text-ink-secondary transition-colors hover:border-outline-strong hover:bg-surface-low hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
         >
           <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
           All Posts
@@ -67,6 +72,7 @@ export default async function TagPage({
               key={post.slug}
               post={post}
               href={postHref(post.slug)}
+              readingMinutes={getPostReadingMinutes(post.slug)}
               showTags
               showReadMore
             />

@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
-import {
-  formatBibtex,
-  getAllPublications,
-  groupPublicationsByYear,
-} from "@/lib/bibtex";
+import { formatBibtex, getAllPublications } from "@/lib/bibtex";
 import { getAllMaterials } from "@/lib/materials";
 import { siteProfile } from "@/content/site";
 import { isSafeHttpUrl } from "@/lib/links";
 import { JsonLd } from "@/components/meta/JsonLd";
 import { buildPageMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { PublicationItem } from "@/components/publications/PublicationItem";
+import { PublicationsExplorer } from "@/components/publications/PublicationsExplorer";
 import { MaterialsSection } from "@/components/publications/MaterialsSection";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -22,8 +18,10 @@ export const metadata: Metadata = buildPageMetadata({
 export default function PublicationsPage() {
   const publications = getAllPublications();
   const materials = getAllMaterials();
-  const grouped = groupPublicationsByYear(publications);
-  const years = Object.keys(grouped).sort((a, b) => parseInt(b) - parseInt(a));
+  const entries = publications.map((pub) => ({
+    pub,
+    bibtex: formatBibtex(pub),
+  }));
 
   return (
     <main
@@ -72,43 +70,20 @@ export default function PublicationsPage() {
         >
           <a
             href="#publications"
-            className="inline-flex min-h-9 items-center rounded-full bg-surface-card px-4 py-1.5 text-stone-900 shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="inline-flex min-h-9 items-center rounded-full bg-surface-card px-4 py-1.5 text-ink shadow-[0_1px_2px_rgba(0,0,0,0.08)] transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             Publications ({publications.length})
           </a>
           <a
             href="#materials"
-            className="inline-flex min-h-9 items-center rounded-full px-4 py-1.5 text-stone-600 transition-colors hover:bg-surface-card/70 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="inline-flex min-h-9 items-center rounded-full px-4 py-1.5 text-ink-secondary transition-colors hover:bg-surface-card/70 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             Academic Materials ({materials.length})
           </a>
         </nav>
       )}
 
-      <div id="publications" className="scroll-mt-28 space-y-10">
-        {years.map((year) => (
-          <section
-            key={year}
-            className="grid gap-4 md:grid-cols-[5.5rem_1fr] md:gap-8"
-          >
-            <div className="md:pt-2">
-              <h2 className="inline-flex items-center rounded-full border border-brand/15 bg-brand-container/75 px-3.5 py-1 font-mono text-sm font-medium text-on-brand-container md:sticky md:top-24">
-                {year}
-              </h2>
-            </div>
-            <div className="rounded-2xl border border-outline-subtle bg-surface-card px-6 sm:px-7 divide-y divide-outline-subtle/75">
-              {grouped[year].map((pub) => (
-                <PublicationItem
-                  key={pub.id}
-                  pub={pub}
-                  bibtex={formatBibtex(pub)}
-                />
-              ))}
-            </div>
-          </section>
-        ))}
-      </div>
-
+      <PublicationsExplorer entries={entries} />
       <MaterialsSection materials={materials} />
     </main>
   );

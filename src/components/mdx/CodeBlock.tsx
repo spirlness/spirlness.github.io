@@ -45,9 +45,17 @@ export function CodeBlock({
   }
 
   return (
-    <div data-code-block className="not-prose my-8 min-w-0 max-w-full overflow-hidden rounded-xl border border-gray-700 bg-[#0d1117] shadow-sm">
-      <div lang="en" className="flex items-center justify-between gap-4 border-b border-gray-700 bg-gray-900 px-4 py-1.5">
-        <span className="truncate font-mono text-xs font-medium text-gray-300">{label}</span>
+    <div
+      data-code-block
+      className="not-prose my-8 min-w-0 max-w-full overflow-hidden rounded-xl border border-[#2a3332] bg-[#0e1314] shadow-[0_14px_34px_-22px_rgba(10,16,16,0.65)]"
+    >
+      <div
+        lang="en"
+        className="flex items-center justify-between gap-4 border-b border-[#232c2b] bg-[#151c1d] px-4 py-1.5"
+      >
+        <span className="truncate font-mono text-xs font-medium tracking-wide text-[#a7b5b1]">
+          {label}
+        </span>
         <button
           type="button"
           onClick={copyCode}
@@ -55,12 +63,28 @@ export function CodeBlock({
           aria-busy={status === "copying"}
           aria-label="Copy code"
           title={copied ? "Copied!" : "Copy code"}
-          className="inline-flex min-h-11 min-w-24 shrink-0 items-center justify-center gap-2 rounded-md px-3 text-xs font-medium text-gray-300 transition-colors hover:bg-gray-700 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 aria-disabled:cursor-wait aria-disabled:opacity-60"
+          className={`inline-flex min-h-9 min-w-20 shrink-0 items-center justify-center gap-1.5 rounded-md px-2.5 font-sans text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e0835f] aria-disabled:cursor-wait aria-disabled:opacity-60 ${
+            copied
+              ? "bg-[#1f3b35] text-[#8fd9ba]"
+              : "text-[#c4cfcc] hover:bg-[#232f2e] hover:text-white"
+          }`}
         >
-          {copied ? <Check size={15} aria-hidden="true" />
-            : status === "error" ? <AlertCircle size={15} aria-hidden="true" />
-              : <Copy size={15} aria-hidden="true" />}
-          <span>{copied ? "Copied" : status === "error" ? "Retry" : status === "copying" ? "Copying…" : "Copy"}</span>
+          {copied ? (
+            <Check size={14} aria-hidden="true" />
+          ) : status === "error" ? (
+            <AlertCircle size={14} aria-hidden="true" />
+          ) : (
+            <Copy size={14} aria-hidden="true" />
+          )}
+          <span>
+            {copied
+              ? "Copied"
+              : status === "error"
+                ? "Retry"
+                : status === "copying"
+                  ? "Copying…"
+                  : "Copy"}
+          </span>
         </button>
       </div>
       <pre
@@ -70,12 +94,25 @@ export function CodeBlock({
         data-language={language}
         tabIndex={tabIndex}
         aria-label={props["aria-label"] ?? `${label} code`}
-        className={`m-0 min-w-0 max-w-full overflow-x-auto bg-transparent p-4 font-mono text-[13px] leading-6 text-gray-100 [tab-size:2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-orange-400 ${className}`}
+        className={`m-0 min-w-0 max-w-full overflow-x-auto bg-transparent p-4 font-mono text-[13px] leading-6 text-[#edf2f0] [tab-size:2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#e0835f] ${className}`}
       >
         {children}
       </pre>
-      <span role="status" lang="en" aria-atomic="true" className={status === "error" ? "block border-t border-gray-700 px-4 py-3 text-xs text-orange-300" : "sr-only"}>
-        {status === "error" ? "Copy failed. Select the code and copy it manually, or try again." : copied ? "Code copied to clipboard" : ""}
+      <span
+        role="status"
+        lang="en"
+        aria-atomic="true"
+        className={
+          status === "error"
+            ? "block border-t border-[#232c2b] px-4 py-3 text-xs text-[#eba083]"
+            : "sr-only"
+        }
+      >
+        {status === "error"
+          ? "Copy failed. Select the code and copy it manually, or try again."
+          : copied
+            ? "Code copied to clipboard"
+            : ""}
       </span>
     </div>
   );

@@ -4,6 +4,7 @@ import type { Publication } from "@/lib/bibtex";
 import { References } from "@/components/mdx/References";
 import { articleProse } from "@/components/mdx/MDXComponents";
 import { TableOfContents } from "@/components/mdx/TableOfContents";
+import { ArticleEnhancer } from "@/components/mdx/ArticleEnhancer";
 
 interface PostBodyProps {
   content: ReactNode;
@@ -23,10 +24,13 @@ export function PostBody({
           <TableOfContents headings={headings} />
         </div>
       )}
-      <div className={`col-start-2 min-[1400px]:row-start-1 relative ${articleProse}`}>
+      <ArticleEnhancer
+        references={references}
+        className={`col-start-2 min-[1400px]:row-start-1 relative ${articleProse}`}
+      >
         {content}
         {references.length > 0 && <References references={references} />}
-      </div>
+      </ArticleEnhancer>
     </div>
   );
 }

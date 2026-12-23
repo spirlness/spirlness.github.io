@@ -21,10 +21,10 @@ export const updateIconComponents: Record<UpdateIcon, LucideIcon> = {
 };
 
 export const updateIconClassName: Record<UpdateIcon, string> = {
-  award: "w-4 h-4 text-accent",
-  book: "w-4 h-4 text-brand",
-  graduation: "w-4 h-4 text-teal-700",
-  project: "w-4 h-4 text-brand",
+  award: "w-4 h-4 text-[var(--status-wip)]",
+  book: "w-4 h-4 text-[var(--status-maintained)]",
+  graduation: "w-4 h-4 text-accent",
+  project: "w-4 h-4 text-[var(--status-active)]",
   publication: "w-4 h-4 text-accent",
-  blog: "w-4 h-4 text-stone-700",
+  blog: "w-4 h-4 text-ink-secondary",
 };
